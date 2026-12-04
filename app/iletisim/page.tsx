@@ -1,19 +1,66 @@
 import type { Metadata } from "next";
-import Contact from "@/components/Contact";
+import MessageForm from "@/components/message-form";
+import { ButtonLink, Marker } from "@/components/ui";
+import { legal, site } from "@/lib/site";
+
+const description = "Nasvel ile iletişime geçin. Genel sorularınız için mesaj formu, iş talepleri için teklif formu.";
 
 export const metadata: Metadata = {
-  title: "İletişim | Nasvel",
-  description: "Nasvel ile proje ve test talepleriniz için iletişime geçin.",
-  openGraph: {
-    title: "İletişim | Nasvel",
-    description: "Nasvel ile proje ve test talepleriniz için iletişime geçin.",
-    url: "https://www.nasvel.com/iletisim",
-    siteName: "Nasvel",
-    locale: "tr_TR",
-    type: "website",
-  },
+  title: "İletişim",
+  description,
+  alternates: { canonical: "/iletisim" },
+  openGraph: { title: "İletişim · Nasvel", description, url: "/iletisim" },
 };
 
-export default function IletisimPage() {
-  return <Contact />;
+export default function ContactPage() {
+  const contactRows = [
+    { label: "E-posta", value: site.email, href: `mailto:${site.email}` },
+    legal.phone && { label: "Telefon", value: legal.phone, href: `tel:${legal.phone.replace(/[^\d+]/g, "")}` },
+    legal.address && { label: "Adres", value: legal.address },
+  ].filter(Boolean) as { label: string; value: string; href?: string }[];
+
+  return (
+    <div className="shell grid gap-14 pt-12 pb-24 md:pt-16 lg:grid-cols-12 lg:gap-8">
+      <div className="lg:col-span-5">
+        <Marker>İletişim</Marker>
+        <h1 className="mt-6 text-4xl font-semibold md:text-5xl">Bize yazın.</h1>
+        <p className="mt-5 max-w-md text-lg text-steel">
+          Genel bir sorunuz, iş birliği öneriniz ya da raporla ilgili bir sorunuz varsa
+          bu formu kullanın. E-postaları mesai saatleri içinde yanıtlıyoruz.
+        </p>
+
+        <dl className="mt-10 divide-y divide-line border-y border-line">
+          {contactRows.map((row) => (
+            <div key={row.label} className="grid grid-cols-[6.5rem_1fr] gap-4 py-4">
+              <dt className="label-mono pt-1 text-steel">{row.label}</dt>
+              <dd className="text-lg">
+                {row.href ? (
+                  <a href={row.href} className="link-underline">
+                    {row.value}
+                  </a>
+                ) : (
+                  row.value
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-10 bg-ink p-7 text-paper">
+          <p className="font-display text-xl font-semibold [font-stretch:92%]">Bir iş için mi yazıyorsunuz?</p>
+          <p className="mt-2 text-steel-light">
+            Teklif formu malzeme, numune ve ek dosya alanlarıyla daha hızlı fiyat
+            vermemizi sağlar.
+          </p>
+          <ButtonLink href="/teklif-al" className="mt-6">
+            Teklif formuna git
+          </ButtonLink>
+        </div>
+      </div>
+
+      <section aria-label="Mesaj formu" className="lg:col-span-6 lg:col-start-7 lg:pt-2">
+        <MessageForm />
+      </section>
+    </div>
+  );
 }

@@ -1,50 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --navy: #1f323d;
-  --navy-2: #2c4753;
-  --paper: #f6f4ef;
-  --paper-2: #efebe2;
-  --steel: #6b7f87;
-  --amber: #c9743f;
-  --signal: #d9534f;
-  --line: #ddd8cc;
-  --line-dark: #3e5a66;
+@theme {
+  --color-paper: #f3f1ec;
+  --color-paper-2: #e8e4da;
+  --color-white: #fbfaf7;
+  --color-ink: #262938;
+  --color-ink-2: #1c1e29;
+  --color-steel: #5b6670;
+  --color-steel-light: #a9adb8;
+  --color-line: #d6d2ca;
+  --color-line-dark: #3a3e50;
+  --color-orange: #e3840a;
+  --color-orange-ink: #9a5208;
+  --color-alert: #c62f2f;
+  --color-alert-light: #ff6b5e;
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --text-display: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+
+  --ease-snap: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@theme inline {
-  --color-navy: var(--navy);
-  --color-navy-2: var(--navy-2);
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-steel: var(--steel);
-  --color-amber: var(--amber);
-  --color-signal: var(--signal);
-  --color-line: var(--line);
-  --color-line-dark: var(--line-dark);
-  --font-display: var(--font-space-grotesk);
-  --font-body: var(--font-inter);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-stretch: 92%;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+@utility shell {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
 }
 
-body {
-  background: var(--paper);
-  color: var(--navy);
-  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+@utility link-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 150ms var(--ease-snap);
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  * {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
