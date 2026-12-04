@@ -1,87 +1,49 @@
-# Nasvel — Kurumsal Web Sitesi
+# Nasvel — kurumsal web sitesi
 
-Next.js (App Router) + Tailwind CSS ile hazırlanmış 3 sayfalık kurumsal site.
-İletişim formu, Next.js API route üzerinden çalışan basit bir backend ile
-[Resend](https://resend.com) kullanarak e-posta gönderir.
+Next.js 16 (App Router), React 19 ve Tailwind CSS 4. Formlar Server Action ile
+çalışır ve [Resend](https://resend.com) üzerinden e-posta gönderir.
 
-## Yerel geliştirme
+## Geliştirme
 
 ```bash
 npm install
 npm run dev
 ```
 
-Tarayıcıda http://localhost:3000 adresini açın.
+## Ortam değişkenleri
 
-> Not: `next/font/google` build sırasında internete erişip Inter ve Space
-> Grotesk fontlarını indirir. İnternet erişimi olmayan/kısıtlı bir ortamda
-> `npm run build` bu adımda hata verir — bu bir kod hatası değildir. Kendi
-> bilgisayarınızda veya Vercel'de normal internet erişimiyle sorunsuz çalışır.
-
-## İletişim formu için ortam değişkenleri
-
-`.env.example` dosyasını `.env.local` olarak kopyalayıp doldurun:
-
-```bash
-cp .env.example .env.local
-```
+`.env.example` dosyasını `.env.local` olarak kopyalayın.
 
 | Değişken | Açıklama |
 |---|---|
-| `RESEND_API_KEY` | resend.com üzerinden alınan API anahtarı (ücretsiz plan yeterlidir) |
-| `CONTACT_FROM_EMAIL` | Resend'de doğrulanmış bir domain/e-posta, örn. "Nasvel Web Sitesi <site@nasvel.com>" |
-| `CONTACT_TO_EMAIL` | Mesajların iletileceği adres (varsayılan: info@nasvel.com) |
+| `RESEND_API_KEY` | Resend API anahtarı |
+| `CONTACT_FROM_EMAIL` | Resend'de doğrulanmış gönderen, örn. `Nasvel Web <form@nasvel.com>` |
+| `CONTACT_TO_EMAIL` | Form e-postalarının alıcısı (varsayılan `info@nasvel.com`) |
+| `CONTACT_BCC_EMAIL` | Gizli kopya alıcıları, virgülle ayrılır. Kodda ve sitede yer almaz. |
 
-Resend'de e-posta gönderebilmek için nasvel.com domainini Resend panelinden
-doğrulamanız (DNS kayıtları eklemeniz) gerekir. Bu adım tamamlanmadan form
-e-posta gönderemez, ancak form arayüzü ve doğrulamalar yine de çalışır.
+Resend panelinden `nasvel.com` alan adının DNS doğrulaması yapılmadan e-posta gönderilemez.
 
-## Vercel'e deploy etme
+## İçerik nerede
 
-1. Bu klasörü bir GitHub reposuna yükleyin.
-2. vercel.com üzerinde "New Project" ile repoyu içe aktarın. **Root
-   Directory** ve **Framework Preset** ayarlarının doğru algılandığından
-   emin olun (Framework Preset: Next.js).
-3. Proje ayarlarında Environment Variables kısmına yukarıdaki üç değişkeni
-   ekleyin.
-4. Deploy edin.
-5. Vercel proje ayarlarından Domains kısmına nasvel.com ve www.nasvel.com
-   ekleyin; Vercel'in verdiği DNS kayıtlarını domain sağlayıcınızda
-   tanımlayın.
+| Ne | Dosya |
+|---|---|
+| Ticari unvan, e-posta, menü, yasal bilgiler (MERSİS, vergi, adres, telefon) | `lib/site.ts` |
+| Hizmetler, laboratuvar testleri, sektörler, süreç adımları | `lib/content.ts` |
+| Form alanları ve doğrulama kuralları | `lib/forms.ts` |
+| Fotoğraflar | `public/images/photos/` — kaynaklar `GORSEL-KAYNAKLARI.md` |
 
-## Sayfa yapısı
+`lib/site.ts` içindeki `legal` alanları boş bırakıldığında sitede gösterilmez;
+doldurulduğunda footer, iletişim sayfası, KVKK metni ve yapılandırılmış veriye
+(JSON-LD) otomatik yansır.
 
-- `/` — Ana Sayfa (Hero + Hakkımızda + hizmetler özeti + Nasvel yaklaşımı +
-  Neden Nasvel + iletişim çağrısı)
-- `/hizmetler` — Hizmetler (detaylı açıklamalar + sektörler)
-- `/iletisim` — İletişim formu
+## Sayfalar
 
-## Proje yapısı
+`/` · `/hizmetler` · `/laboratuvar` · `/sektorler` · `/hakkimizda` · `/teklif-al` ·
+`/iletisim` · `/kvkk` · `/cerez-politikasi`
 
-```
-app/
-  layout.tsx              Genel sayfa iskeleti (Header + Footer dahil), fontlar, metadata
-  page.tsx                 Ana Sayfa
-  hizmetler/page.tsx       Hizmetler sayfası
-  iletisim/page.tsx        İletişim sayfası
-  api/contact/route.ts     İletişim formu backend'i (Resend + doğrulama + rate limit)
-components/
-  Header.tsx               Üstte sabit menü (sayfa üstünde beyaz, kaydırınca lacivert logo)
-  Hero.tsx                 Ana sayfa giriş bölümü
-  HeroLattice.tsx           Hero arka planındaki atomik ağ deseni
-  AtomOrbitGraphic.tsx      Logo temalı, dönen elektronlu ve kristal yüzeyli imza grafiği
-  About.tsx, Contact.tsx, Footer.tsx
-  Sectors.tsx               Hizmetler sayfasındaki sektör kartları
-  Values.tsx                "Nasvel Yaklaşımı" değerler bölümü
-  WhyNasvel.tsx             "Neden Nasvel" kapanış bölümü
-  Services.tsx              Hizmetler sayfasındaki detaylı liste (SERVICES verisi burada)
-  ServicesTeaser.tsx         Ana sayfadaki kısa hizmetler özeti (Services.tsx'teki veriyi kullanır)
-public/images/             Logo dosyaları
-```
+## Form güvenliği
 
-## İçerik güncelleme
-
-Metinler ilgili component dosyalarının içinde düz TSX/JSX olarak yer alıyor.
-Hizmet başlık/açıklama/madde metinlerini değiştirmek için tek yer:
-`components/Services.tsx` içindeki `SERVICES` dizisi — hem `/hizmetler`
-sayfası hem de ana sayfadaki özet bu diziden besleniyor.
+- İstemci ve sunucuda aynı zod şeması
+- Honeypot alanı ve minimum doldurma süresi
+- IP başına 10 dakikada 5 gönderim sınırı (sunucu örneği içinde bellekte)
+- Ek dosyalar: en fazla 3 dosya, toplam 10 MB, uzantı kontrolü
