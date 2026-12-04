@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nasvel — Kurumsal Web Sitesi
 
-## Getting Started
+Next.js (App Router) + Tailwind CSS ile hazırlanmış 3 sayfalık kurumsal site.
+İletişim formu, Next.js API route üzerinden çalışan basit bir backend ile
+[Resend](https://resend.com) kullanarak e-posta gönderir.
 
-First, run the development server:
+## Yerel geliştirme
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Tarayıcıda http://localhost:3000 adresini açın.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> Not: `next/font/google` build sırasında internete erişip Inter ve Space
+> Grotesk fontlarını indirir. İnternet erişimi olmayan/kısıtlı bir ortamda
+> `npm run build` bu adımda hata verir — bu bir kod hatası değildir. Kendi
+> bilgisayarınızda veya Vercel'de normal internet erişimiyle sorunsuz çalışır.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## İletişim formu için ortam değişkenleri
 
-## Learn More
+`.env.example` dosyasını `.env.local` olarak kopyalayıp doldurun:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cp .env.example .env.local
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Değişken | Açıklama |
+|---|---|
+| `RESEND_API_KEY` | resend.com üzerinden alınan API anahtarı (ücretsiz plan yeterlidir) |
+| `CONTACT_FROM_EMAIL` | Resend'de doğrulanmış bir domain/e-posta, örn. "Nasvel Web Sitesi <site@nasvel.com>" |
+| `CONTACT_TO_EMAIL` | Mesajların iletileceği adres (varsayılan: info@nasvel.com) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Resend'de e-posta gönderebilmek için nasvel.com domainini Resend panelinden
+doğrulamanız (DNS kayıtları eklemeniz) gerekir. Bu adım tamamlanmadan form
+e-posta gönderemez, ancak form arayüzü ve doğrulamalar yine de çalışır.
 
-## Deploy on Vercel
+## Vercel'e deploy etme
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Bu klasörü bir GitHub reposuna yükleyin.
+2. vercel.com üzerinde "New Project" ile repoyu içe aktarın. **Root
+   Directory** ve **Framework Preset** ayarlarının doğru algılandığından
+   emin olun (Framework Preset: Next.js).
+3. Proje ayarlarında Environment Variables kısmına yukarıdaki üç değişkeni
+   ekleyin.
+4. Deploy edin.
+5. Vercel proje ayarlarından Domains kısmına nasvel.com ve www.nasvel.com
+   ekleyin; Vercel'in verdiği DNS kayıtlarını domain sağlayıcınızda
+   tanımlayın.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Sayfa yapısı
+
+- `/` — Ana Sayfa (Hero + Hakkımızda + hizmetler özeti + Nasvel yaklaşımı +
+  Neden Nasvel + iletişim çağrısı)
+- `/hizmetler` — Hizmetler (detaylı açıklamalar + sektörler)
+- `/iletisim` — İletişim formu
+
+## Proje yapısı
+
+```
+app/
+  layout.tsx              Genel sayfa iskeleti (Header + Footer dahil), fontlar, metadata
+  page.tsx                 Ana Sayfa
+  hizmetler/page.tsx       Hizmetler sayfası
+  iletisim/page.tsx        İletişim sayfası
+  api/contact/route.ts     İletişim formu backend'i (Resend + doğrulama + rate limit)
+components/
+  Header.tsx               Üstte sabit menü (sayfa üstünde beyaz, kaydırınca lacivert logo)
+  Hero.tsx                 Ana sayfa giriş bölümü
+  HeroLattice.tsx           Hero arka planındaki atomik ağ deseni
+  AtomOrbitGraphic.tsx      Logo temalı, dönen elektronlu ve kristal yüzeyli imza grafiği
+  About.tsx, Contact.tsx, Footer.tsx
+  Sectors.tsx               Hizmetler sayfasındaki sektör kartları
+  Values.tsx                "Nasvel Yaklaşımı" değerler bölümü
+  WhyNasvel.tsx             "Neden Nasvel" kapanış bölümü
+  Services.tsx              Hizmetler sayfasındaki detaylı liste (SERVICES verisi burada)
+  ServicesTeaser.tsx         Ana sayfadaki kısa hizmetler özeti (Services.tsx'teki veriyi kullanır)
+public/images/             Logo dosyaları
+```
+
+## İçerik güncelleme
+
+Metinler ilgili component dosyalarının içinde düz TSX/JSX olarak yer alıyor.
+Hizmet başlık/açıklama/madde metinlerini değiştirmek için tek yer:
+`components/Services.tsx` içindeki `SERVICES` dizisi — hem `/hizmetler`
+sayfası hem de ana sayfadaki özet bu diziden besleniyor.
