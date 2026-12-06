@@ -71,13 +71,13 @@ export default function LaboratoryPage() {
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-6">
             <Marker>Kendi bünyemizde</Marker>
-            <h2 id="testler-baslik" className="mt-6 text-3xl font-semibold md:text-4xl">
+            <h2 id="testler-baslik" className="mt-6 text-h2 font-semibold">
               Yaptığımız testler
             </h2>
           </div>
           <p className="text-steel md:col-span-5 md:col-start-8">
-            Listede olmayan bir şartname ya da yöntem mi var? Formda belirtin;
-            yapabiliyorsak teklifte, yapamıyorsak nerede yaptırabileceğinizi yazarız.
+            Listede olmayan bir şartname ya da yöntem mi var? Formda belirtin.
+            Yapabiliyorsak teklifte, yapamıyorsak nerede yaptırabileceğinizi yazarız.
           </p>
         </div>
 
@@ -110,7 +110,7 @@ export default function LaboratoryPage() {
         <div className="shell grid gap-12 py-20 md:py-24 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Marker tone="dark">Numunenin yolu</Marker>
-            <h2 id="numune-baslik" className="mt-6 text-3xl font-semibold md:text-4xl">
+            <h2 id="numune-baslik" className="mt-6 text-h2 font-semibold">
               Laboratuvara girdiği andan itibaren kayıt altında
             </h2>
           </div>
@@ -129,7 +129,7 @@ export default function LaboratoryPage() {
       <section aria-labelledby="gonderim-baslik" className="shell grid gap-12 py-20 md:py-24 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Marker>Numune gönderirken</Marker>
-          <h2 id="gonderim-baslik" className="mt-6 text-3xl font-semibold">
+          <h2 id="gonderim-baslik" className="mt-6 text-h2 font-semibold">
             Hasarlı bir parça gönderecekseniz
           </h2>
           <ul className="mt-8 space-y-4">

@@ -126,7 +126,7 @@ Her bileşenin tek bir görevi vardır. Yeni varyant eklemeden önce mevcut olan
 | `FieldShell`, `InputField`, `TextareaField`, `ConsentField`, `SubmitButton` | [components/form-fields.tsx](../components/form-fields.tsx) | Etiket, ipucu, hata ve ARIA bağlantılarıyla form alanları |
 | `HeroLattice` | [components/hero-lattice.tsx](../components/hero-lattice.tsx) | Ana sayfa giriş sahnesi: dönen HMK kafes ve kayan kenar dislokasyonu (dekoratif, `aria-hidden`) |
 | `HeroAscan`, `HeroMicrostructure` | components/hero-ascan.tsx, components/hero-microstructure.tsx | Yedek giriş animasyonları; şu an kullanılmıyor |
-| `SiteHeader` | [components/site-header.tsx](../components/site-header.tsx) | Koyu çubuk, fildişi `nav-caps` menü (Archivo, büyük harf): beyaz logo, ana menü (aktif sayfa `aria-current`), e-posta (xl+), "Teklif iste" butonu, mobil menü (Esc ile kapanır) |
+| `SiteHeader` | [components/site-header.tsx](../components/site-header.tsx) | Koyu çubuk, fildişi `nav-caps` menü (Archivo, büyük harf): beyaz logo, ana menü (aktif sayfa `aria-current`), "Teklif iste" butonu, mobil menü (Esc ile kapanır) |
 | `SiteFooter` | [components/site-footer.tsx](../components/site-footer.tsx) | Hizmetler, kurumsal bağlantılar, iletişim ve yasal bilgiler |
 | `Unverified` | [components/pending.tsx](../components/pending.tsx) | Doğrulanmamış içeriği canlı sitede gizler (aşağıya bakın) |
 
@@ -157,6 +157,6 @@ NASVEL'e ait bilgiler (testler, standartlar, süreler, sektörler, akreditasyon)
 
 - Başlıklar bilgi verir, slogan atmaz ("Hizmet verdiğimiz sektörler", "Teklif isteğinden rapora").
 - Noktalı virgül kullanılmaz; iki cümle yazılır.
-- Kurucu bölümü birinci tekil şahısla yazılır; yalnızca kurucunun onayladığı bilgiler kullanılır.
+- Kurucu bölümü (ana sayfada, şu an `SHOW_FOUNDER = false` ile gizli) birinci tekil şahısla yazılır. Yalnızca kurucunun onayladığı bilgiler kullanılır.
 - Var olmayan müşteri, proje, akreditasyon ya da süre yazılmaz.
 - Ardışık bölümler aynı iskeleti kullanmaz (başlık solda + liste sağda kalıbı bir kez).

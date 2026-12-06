@@ -29,7 +29,7 @@ export default function SectorsPage() {
           <p>
             Bir uçak parçası ile bir makine mili aynı şartnameye tabi değil, ama
             karşılaşılan soru çoğu zaman aynı: bu malzeme bu işi kaldırır mı?
-            Aşağıda en sık çalıştığımız alanları ve oradaki tipik işleri bulabilirsiniz.
+            Aşağıda hizmet verdiğimiz alanları ve oradaki tipik işleri bulabilirsiniz.
           </p>
         }
       />
@@ -56,7 +56,7 @@ export default function SectorsPage() {
               </div>
               <div className={layout.text}>
                 <p className="label-caps text-accent-ink">{String(index + 1).padStart(2, "0")} / {String(sectors.length).padStart(2, "0")}</p>
-                <h2 id={`${sector.slug}-baslik`} className="mt-3 text-3xl font-semibold md:text-4xl">
+                <h2 id={`${sector.slug}-baslik`} className="mt-3 text-h2 font-semibold">
                   {sector.title}
                 </h2>
                 <p className="mt-4 text-lg font-medium">{sector.lead}</p>

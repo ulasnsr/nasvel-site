@@ -17,7 +17,7 @@ export function LegalPage({
       <header className="lg:col-span-4">
         <div className="lg:sticky lg:top-36">
           <Marker>{marker}</Marker>
-          <h1 className="mt-6 text-4xl font-semibold">{title}</h1>
+          <h1 className="mt-6 text-display font-semibold">{title}</h1>
           <p className="label-caps mt-4 text-steel">Son güncelleme: {updated}</p>
         </div>
       </header>

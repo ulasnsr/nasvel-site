@@ -65,7 +65,7 @@ export const services: Service[] = [
       "Yeni bir ürün, malzeme ya da üretim yöntemi geliştirirken deney tasarımı, karakterizasyon ve teknik problem çözme.",
     body: [
       "Geliştirme aşamasında en pahalı şey belirsizliktir. Hangi parametrenin sonucu ne kadar etkilediğini bilmeden yapılan her deneme, zaman ve malzeme kaybı demektir.",
-      "Deney planını sizinle birlikte kuruyor, numuneleri laboratuvarımızda karakterize ediyor ve sonuçları bir sonraki adıma karar verebileceğiniz şekilde raporluyoruz. Üniversitelerle yürütülen ortak projelerde sanayi tarafının teknik ortağı olarak da yer alıyoruz.",
+      "Deney planını sizinle birlikte kuruyor, numuneleri laboratuvarımızda karakterize ediyor ve sonuçları bir sonraki adıma karar verebileceğiniz şekilde raporluyoruz. Üniversite–sanayi ortak projelerinde sanayi tarafının teknik ortağı olarak da yer alabiliriz.",
     ],
     scope: [
       "Deney tasarımı ve numune planlaması",
@@ -193,7 +193,7 @@ export const sectors: Sector[] = [
     slug: "sivil-havacilik",
     title: "Sivil havacılık",
     lead: "Alüminyum, titanyum ve yüksek dayanımlı çelik parçalarda malzeme doğrulama ve hasar incelemesi.",
-    body: "Havacılıkta izlenebilirlik ve tekrarlanabilirlik pazarlık konusu değildir. Alüminyum, titanyum ve yüksek dayanımlı çelik parçalarda malzeme doğrulama, mikroyapı kontrolü ve hasar incelemesi yapıyoruz.",
+    body: "Havacılıkta izlenebilirlik ve tekrarlanabilirlik pazarlık konusu değildir. Her ölçümün hangi numunede, hangi standarda göre yapıldığı raporda açıkça yazılır.",
     topics: [
       "Al ve Ti alaşımlarında mikroyapı kontrolü",
       "Isıl işlem doğrulaması",
@@ -255,7 +255,7 @@ export const processSteps = [
   {
     code: "D",
     title: "Rapor ve değerlendirme",
-    text: "Ölçüm sonuçları, uygulanan standartlar, fotoğraflar ve mühendislik yorumu. Raporu birlikte üzerinden geçmek isterseniz bir görüşme ayarlarız."
+    text: "Ölçüm sonuçları, uygulanan standartlar, fotoğraflar ve mühendislik yorumu. Raporu birlikte üzerinden geçmek isterseniz bir görüşme ayarlarız.",
   },
 ];
 
