@@ -32,7 +32,7 @@ export default function ContactPage() {
         <dl className="mt-10 divide-y divide-line border-y border-line">
           {contactRows.map((row) => (
             <div key={row.label} className="grid grid-cols-[6.5rem_1fr] gap-4 py-4">
-              <dt className="label-mono pt-1 text-steel">{row.label}</dt>
+              <dt className="label-caps pt-1 text-steel">{row.label}</dt>
               <dd className="text-lg">
                 {row.href ? (
                   <a href={row.href} className="link-underline">

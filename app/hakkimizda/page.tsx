@@ -4,7 +4,7 @@ import { Marker, PageIntro, QuoteBand } from "@/components/ui";
 import { site } from "@/lib/site";
 
 const description =
-  "Nasvel; metalurji ve malzeme mühendisliği alanında test, hasar analizi ve danışmanlık yapan bir mühendislik firmasıdır. Nasıl çalıştığımızı anlatıyoruz.";
+  "Nasvel, metalurji ve malzeme mühendisliği alanında test, hasar analizi ve danışmanlık yapan bir mühendislik firmasıdır. Nasıl çalıştığımızı anlatıyoruz.";
 
 export const metadata: Metadata = {
   title: "Hakkımızda",
@@ -36,14 +36,12 @@ export default function AboutPage() {
   return (
     <>
       <PageIntro
-        marker="Hakkımızda"
         title="Malzeme mühendisliğini sanayinin günlük sorularına uyguluyoruz"
         lead={
           <p>
-            Nasvel; metalurji ve malzeme mühendisliği alanında test, hasar analizi
-            ve danışmanlık yapan bir mühendislik firması. Müşterilerimiz otomotiv
-            yan sanayiinden savunmaya, gemi inşadan makine imalatına kadar metal
-            parça üreten ya da kullanan sanayi kuruluşları.
+            Nasvel, metalurji ve malzeme mühendisliği alanında test, hasar analizi
+            ve danışmanlık yapan bir mühendislik firması. Metal parça üreten ya da
+            kullanan sanayi kuruluşlarına hizmet veriyoruz.
           </p>
         }
       />
@@ -67,15 +65,15 @@ export default function AboutPage() {
           </h2>
           <div className="mt-6 space-y-4 text-lg leading-relaxed">
             <p>
-              Sanayide malzeme kaynaklı sorunların çoğu aynı yoldan geçer: bir
+              Sanayide malzeme kaynaklı sorunların çoğu aynı yoldan geçer. Bir
               laboratuvardan değer tablosu gelir, tablo bir klasöre girer ve asıl
               soru cevapsız kalır.
             </p>
             <p className="text-steel">
-              Biz bu boşluğu kapatmak için kurulduk. Laboratuvar ile mühendislik
-              arasındaki mesafeyi kısaltmak; ölçülen değeri, üretimde ya da tasarımda
-              atılacak somut bir adıma bağlamak istiyoruz. Kendi laboratuvarımızı da
-              bu yüzden kurduk: ölçümü kendimiz yapmadan yorumuna güvenmek zor.
+              Biz bu boşluğu kapatmak için kurulduk. Ölçülen değeri, üretimde ya da
+              tasarımda atılacak somut bir adıma bağlamak istiyoruz. Kendi
+              laboratuvarımızı da bu yüzden kurduk. Ölçümü kendimiz yapmadan yorumuna
+              güvenmek zor.
             </p>
           </div>
         </div>
@@ -95,7 +93,7 @@ export default function AboutPage() {
                 key={principle.title}
                 className="grid gap-2 border-t border-ink/15 py-7 sm:grid-cols-[3rem_1fr] sm:gap-4"
               >
-                <span className="label-mono pt-1.5 text-orange-ink">{String(index + 1).padStart(2, "0")}</span>
+                <span className="label-caps pt-1.5 text-accent-ink">{String(index + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="text-xl font-semibold">{principle.title}</h3>
                   <p className="mt-2 text-steel">{principle.text}</p>
@@ -108,7 +106,7 @@ export default function AboutPage() {
 
       <section className="shell py-20 md:py-24" aria-labelledby="marka-baslik">
         <div className="grid gap-8 md:grid-cols-12 md:items-center">
-          <p lang="en" className="label-mono text-orange-ink md:col-span-3">{site.slogan}</p>
+          <p lang="en" className="slogan text-accent-ink md:col-span-3">{site.slogan}</p>
           <div className="md:col-span-8 md:col-start-5">
             <h2 id="marka-baslik" className="sr-only">Sloganımız</h2>
             <p className="font-display text-2xl leading-snug font-medium [font-stretch:92%] md:text-3xl">
