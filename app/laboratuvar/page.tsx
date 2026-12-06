@@ -35,7 +35,7 @@ const sampleJourney = [
 const shippingTips = [
   "Kırık yüzeylere dokunmayın, temizlemeyin, tel fırça kullanmayın. İz bilgisi orada.",
   "Kırık parçaları birbirine sürtmeden, ayrı ayrı sararak paketleyin.",
-  "Mümkünse aynı partiden sağlam bir parça da gönderin; karşılaştırma için çok işe yarar.",
+  "Mümkünse aynı partiden sağlam bir parça da gönderin. Karşılaştırma için çok işe yarar.",
   "Malzeme sertifikası, teknik resim ya da ısıl işlem kaydı varsa formdan ekleyin.",
   "Paketin üzerine teklif referans numaranızı yazın.",
 ];
@@ -44,7 +44,6 @@ export default function LaboratoryPage() {
   return (
     <>
       <PageIntro
-        marker="Laboratuvar"
         title="Ölçümü biz yapıyoruz, yorumu da"
         lead={
           <p>
@@ -53,22 +52,20 @@ export default function LaboratoryPage() {
             süre uzamıyor, sonuçla ilgili bir soru olduğunda muhatabınız belli.
           </p>
         }
-        aside={
-          <figure>
-            <div className="relative aspect-[4/3] overflow-hidden bg-paper-2">
-              <Image
-                src="/images/photos/microscope-objectives.jpg"
-                alt="Metalografik mikroskobun objektifleri"
-                fill
-                priority
-                sizes="(min-width: 768px) 30vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="label-mono mt-2 text-steel">Temsilî görsel</figcaption>
-          </figure>
-        }
       />
+
+      <div className="shell pt-10 md:pt-14">
+        <div className="relative aspect-[16/9] overflow-hidden bg-paper-2 md:aspect-[21/9]">
+          <Image
+            src="/images/photos/lab-workbench.jpg"
+            alt="Mikroskop ve analiz cihazlarının bulunduğu laboratuvar tezgâhı"
+            fill
+            priority
+            sizes="(min-width: 1248px) 1184px, 100vw"
+            className="object-cover"
+          />
+        </div>
+      </div>
 
       <section aria-labelledby="testler-baslik" className="shell py-16 md:py-24">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
@@ -91,9 +88,9 @@ export default function LaboratoryPage() {
             </caption>
             <thead>
               <tr className="border-y border-ink">
-                <th scope="col" className="label-mono py-3 pr-6 font-normal text-steel">Test</th>
-                <th scope="col" className="label-mono py-3 pr-6 font-normal text-steel">Standart</th>
-                <th scope="col" className="label-mono py-3 font-normal text-steel">Ne ölçülür</th>
+                <th scope="col" className="label-caps py-3 pr-6 font-normal text-steel">Test</th>
+                <th scope="col" className="label-caps py-3 pr-6 font-normal text-steel">Standart</th>
+                <th scope="col" className="label-caps py-3 font-normal text-steel">Ne ölçülür</th>
               </tr>
             </thead>
             <tbody>
@@ -112,7 +109,7 @@ export default function LaboratoryPage() {
       <section aria-labelledby="numune-baslik" className="bg-ink text-paper">
         <div className="shell grid gap-12 py-20 md:py-24 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Marker tone="light">Numunenin yolu</Marker>
+            <Marker tone="dark">Numunenin yolu</Marker>
             <h2 id="numune-baslik" className="mt-6 text-3xl font-semibold md:text-4xl">
               Laboratuvara girdiği andan itibaren kayıt altında
             </h2>
@@ -120,7 +117,7 @@ export default function LaboratoryPage() {
           <ol className="grid gap-px bg-line-dark sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
             {sampleJourney.map((step, index) => (
               <li key={step.title} className="bg-ink p-6 md:p-8">
-                <span className="label-mono text-orange">{String(index + 1).padStart(2, "0")}</span>
+                <span className="label-caps text-accent">{String(index + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 text-xl font-semibold">{step.title}</h3>
                 <p className="mt-2 text-steel-light">{step.text}</p>
               </li>
@@ -138,7 +135,7 @@ export default function LaboratoryPage() {
           <ul className="mt-8 space-y-4">
             {shippingTips.map((tip, index) => (
               <li key={tip} className="grid grid-cols-[2rem_1fr] gap-2">
-                <span className="label-mono pt-1 text-orange-ink">{index + 1}.</span>
+                <span className="label-caps pt-1 text-accent-ink">{index + 1}.</span>
                 <span>{tip}</span>
               </li>
             ))}
@@ -147,7 +144,7 @@ export default function LaboratoryPage() {
 
         <aside
           aria-labelledby="ortak-baslik"
-          className="self-start border border-line bg-white p-7 md:p-9 lg:col-span-5 lg:col-start-8 lg:mt-24"
+          className="self-start border border-line bg-white p-7 md:p-9 lg:col-span-5 lg:col-start-8"
         >
           <h2 id="ortak-baslik" className="text-xl font-semibold">
             Anlaşmalı laboratuvarlar

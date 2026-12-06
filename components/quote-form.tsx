@@ -9,7 +9,7 @@ import {
   ATTACHMENT_MAX_FILES,
   quoteSchema,
 } from "@/lib/forms";
-import { site } from "@/lib/site";
+import { quoteResponsePhrase } from "@/lib/site";
 import { ConsentField, Honeypot, InputField, SubmitButton, TextareaField } from "./form-fields";
 import { useValidatedForm } from "./use-validated-form";
 
@@ -23,7 +23,7 @@ function formatSize(bytes: number) {
 function Legend({ step, children }: { step: string; children: string }) {
   return (
     <legend className="mb-6 flex w-full items-center gap-3 border-b border-line pb-3">
-      <span className="label-mono text-orange-ink">{step}</span>
+      <span className="label-caps text-accent-ink">{step}</span>
       <span className="font-display text-xl font-semibold [font-stretch:92%]">{children}</span>
     </legend>
   );
@@ -73,20 +73,20 @@ export default function QuoteForm() {
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="border-t-4 border-orange bg-white p-8 outline-none md:p-10"
+        className="border-t-4 border-accent bg-white p-8 outline-none md:p-10"
       >
-        <p className="label-mono text-steel">Talebiniz alındı</p>
+        <p className="label-caps text-steel">Talebiniz alındı</p>
         <h2 className="mt-3 text-3xl font-semibold">Teşekkürler, talebiniz bize ulaştı.</h2>
         <p className="mt-4 max-w-lg text-steel">
           Referans numaranız{" "}
           <strong className="font-mono text-ink">{result.reference}</strong>. Talebinizi
-          inceleyip {site.quoteResponse} test planı ve fiyatla size e-posta ile dönüyoruz.
+          inceleyip {quoteResponsePhrase}test planı ve fiyatla size e-posta ile dönüyoruz.
           Numune gönderirken paketin üzerine bu numarayı yazmanız yeterli.
         </p>
         <button
           type="button"
           onClick={reset}
-          className="link-underline mt-8 font-medium text-orange-ink"
+          className="link-underline mt-8 font-medium text-accent-ink"
         >
           Yeni bir talep gönder
         </button>
@@ -150,13 +150,13 @@ export default function QuoteForm() {
         >
           <legend className="mb-3 text-[0.95rem] font-medium">
             Hangi konuda destek istiyorsunuz?
-            <span className="text-orange-ink" aria-hidden="true"> *</span>
+            <span className="text-accent-ink" aria-hidden="true"> *</span>
           </legend>
           <div className="flex flex-wrap gap-2">
             {quoteServiceOptions.map((option) => (
               <label
                 key={option.value}
-                className="cursor-pointer border border-line bg-white px-4 py-2.5 text-[0.95rem] transition-colors select-none hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-orange"
+                className="cursor-pointer border border-line bg-white px-4 py-2.5 text-[0.95rem] transition-colors select-none hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
               >
                 <input type="checkbox" name="services" value={option.value} className="sr-only" />
                 {option.label}
@@ -208,13 +208,13 @@ export default function QuoteForm() {
         <fieldset className="mt-8">
           <legend className="mb-3 flex items-baseline gap-3 text-[0.95rem] font-medium">
             Ne zaman sonuçlanması gerekiyor?
-            <span className="label-mono text-[0.68rem] text-steel">İsteğe bağlı</span>
+            <span className="label-caps text-[0.68rem] text-steel">İsteğe bağlı</span>
           </legend>
           <div className="flex flex-wrap gap-2">
             {quoteTimelineOptions.map((option) => (
               <label
                 key={option.value}
-                className="cursor-pointer border border-line bg-white px-4 py-2.5 text-[0.95rem] transition-colors select-none hover:border-ink has-[:checked]:border-orange has-[:checked]:bg-orange/15 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-orange"
+                className="cursor-pointer border border-line bg-white px-4 py-2.5 text-[0.95rem] transition-colors select-none hover:border-ink has-[:checked]:border-accent has-[:checked]:bg-accent/15 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
               >
                 <input type="radio" name="timeline" value={option.value} className="sr-only" />
                 {option.label}
@@ -235,12 +235,12 @@ export default function QuoteForm() {
           }}
           onDragLeave={() => setDragging(false)}
           onDrop={onDrop}
-          className={`flex cursor-pointer flex-col items-center gap-2 border border-dashed px-6 py-8 text-center transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-orange ${
-            dragging ? "border-orange bg-orange/10" : "border-ink/30 bg-white hover:border-ink"
+          className={`flex cursor-pointer flex-col items-center gap-2 border border-dashed px-6 py-8 text-center transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
+            dragging ? "border-accent bg-accent/10" : "border-ink/30 bg-white hover:border-ink"
           } ${errors.attachments ? "border-alert" : ""}`}
         >
           <span className="font-medium">
-            Dosyaları sürükleyin ya da <span className="text-orange-ink underline underline-offset-4">bilgisayarınızdan seçin</span>
+            Dosyaları sürükleyin ya da <span className="text-accent-ink underline underline-offset-4">bilgisayarınızdan seçin</span>
           </span>
           <span className="text-sm text-steel">
             Teknik resim, sertifika, fotoğraf · PDF, JPG, PNG, DWG, DXF, STEP, XLSX · en fazla{" "}

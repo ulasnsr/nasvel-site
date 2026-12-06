@@ -4,7 +4,7 @@ import { sectors } from "@/lib/content";
 import { PageIntro, QuoteBand } from "@/components/ui";
 
 const description =
-  "Sivil havacılık, savunma, denizcilik ve endüstriyel üretim için malzeme testi, hasar analizi ve malzeme danışmanlığı.";
+  "Endüstriyel üretim, sivil havacılık, savunma sanayi ve denizcilik için malzeme testi, hasar analizi ve malzeme danışmanlığı.";
 
 export const metadata: Metadata = {
   title: "Sektörler",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const layouts = [
   { photo: "lg:col-span-7", text: "lg:col-span-4 lg:col-start-9", aspect: "aspect-[3/2]" },
   { photo: "lg:col-span-5 lg:col-start-8 lg:row-start-1", text: "lg:col-span-5 lg:col-start-1 lg:row-start-1", aspect: "aspect-[4/5]" },
-  { photo: "lg:col-span-8", text: "lg:col-span-3 lg:col-start-10", aspect: "aspect-[16/9]" },
+  { photo: "lg:col-span-5", text: "lg:col-span-5 lg:col-start-7", aspect: "aspect-[4/5]" },
   { photo: "lg:col-span-6 lg:col-start-7 lg:row-start-1", text: "lg:col-span-5 lg:row-start-1", aspect: "aspect-[4/3]" },
 ];
 
@@ -24,7 +24,6 @@ export default function SectorsPage() {
   return (
     <>
       <PageIntro
-        marker="Sektörler"
         title="Farklı sektörler, benzer sorular"
         lead={
           <p>
@@ -56,13 +55,13 @@ export default function SectorsPage() {
                 />
               </div>
               <div className={layout.text}>
-                <p className="label-mono text-orange-ink">{String(index + 1).padStart(2, "0")} / {String(sectors.length).padStart(2, "0")}</p>
+                <p className="label-caps text-accent-ink">{String(index + 1).padStart(2, "0")} / {String(sectors.length).padStart(2, "0")}</p>
                 <h2 id={`${sector.slug}-baslik`} className="mt-3 text-3xl font-semibold md:text-4xl">
                   {sector.title}
                 </h2>
                 <p className="mt-4 text-lg font-medium">{sector.lead}</p>
                 <p className="mt-4 text-steel">{sector.body}</p>
-                <h3 className="label-mono mt-8 text-steel">Tipik işler</h3>
+                <h3 className="label-caps mt-8 text-steel">Tipik işler</h3>
                 <ul className="mt-3 divide-y divide-line border-y border-line">
                   {sector.topics.map((topic) => (
                     <li key={topic} className="py-2.5">

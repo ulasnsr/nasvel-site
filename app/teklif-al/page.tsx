@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import QuoteForm from "@/components/quote-form";
 import { Marker } from "@/components/ui";
-import { site } from "@/lib/site";
+import { quoteResponsePhrase, site } from "@/lib/site";
 
 const description =
   "Malzeme testi, hasar analizi veya malzeme danışmanlığı için teklif isteyin. Parçayı ve ihtiyacınızı anlatın, test planı ve fiyatla dönelim.";
 
 export const metadata: Metadata = {
-  title: "Teklif al",
+  title: "Teklif iste",
   description,
   alternates: { canonical: "/teklif-al" },
-  openGraph: { title: "Teklif al · Nasvel", description, url: "/teklif-al" },
+  openGraph: { title: "Teklif iste · Nasvel", description, url: "/teklif-al" },
 };
 
 const helpful = [
@@ -25,20 +25,20 @@ export default function QuotePage() {
     <div className="shell grid gap-14 pt-12 pb-24 md:pt-16 lg:grid-cols-12 lg:gap-8">
       <aside className="lg:col-span-4">
         <div className="lg:sticky lg:top-36">
-          <Marker>Teklif al</Marker>
+          <Marker>Teklif iste</Marker>
           <h1 className="mt-6 text-4xl font-semibold md:text-5xl">Parçanızı anlatın.</h1>
           <p className="mt-5 text-lg text-steel">
             Formu doldurmanız yaklaşık üç dakika sürer. Talebinizi aldıktan sonra{" "}
-            {site.quoteResponse} hangi testlerin gerektiğini, süreyi ve fiyatı
+            {quoteResponsePhrase}hangi testlerin gerektiğini, süreyi ve fiyatı
             yazılı olarak iletiriz.
           </p>
 
           <div className="mt-10 border-t border-line pt-6">
-            <h2 className="label-mono text-steel">Teklifi hızlandıran bilgiler</h2>
+            <h2 className="label-caps text-steel">Teklifi hızlandıran bilgiler</h2>
             <ul className="mt-4 space-y-2.5">
               {helpful.map((item) => (
                 <li key={item} className="flex gap-3 text-[0.98rem]">
-                  <span aria-hidden="true" className="mt-[0.7em] block h-px w-3 shrink-0 bg-orange" />
+                  <span aria-hidden="true" className="mt-[0.7em] block h-px w-3 shrink-0 bg-accent" />
                   {item}
                 </li>
               ))}
@@ -57,7 +57,7 @@ export default function QuotePage() {
 
       <section aria-label="Teklif formu" className="lg:col-span-7 lg:col-start-6">
         <p className="mb-10 text-sm text-steel">
-          <span className="text-orange-ink">*</span> ile işaretli alanlar zorunlu.
+          <span className="text-accent-ink">*</span> ile işaretli alanlar zorunlu.
         </p>
         <QuoteForm />
       </section>

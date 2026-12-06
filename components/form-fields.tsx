@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
+import { ArrowIcon } from "@/components/ui";
 
 const controlBase =
-  "block w-full border bg-white px-3.5 py-3 text-ink placeholder:text-steel/70 transition-[border-color,box-shadow] duration-150 outline-none focus:border-ink focus:shadow-[0_0_0_3px_rgba(227,132,10,0.35)] aria-[invalid=true]:border-alert";
+  "block w-full border bg-white px-3.5 py-3 text-ink placeholder:text-steel/70 transition-[border-color,box-shadow] duration-150 outline-none focus:border-ink focus:shadow-[0_0_0_3px_rgba(232,115,28,0.35)] aria-[invalid=true]:border-alert";
 
 type FieldShellProps = {
   id: string;
@@ -26,12 +27,12 @@ export function FieldShell({ id, label, required, hint, error, children, classNa
         <span>
           {label}
           {required && (
-            <span className="text-orange-ink" aria-hidden="true">
+            <span className="text-accent-ink" aria-hidden="true">
               {" "}*
             </span>
           )}
         </span>
-        {!required && <span className="label-mono text-[0.68rem] text-steel">İsteğe bağlı</span>}
+        {!required && <span className="label-caps text-[0.68rem] text-steel">İsteğe bağlı</span>}
       </label>
       {children}
       {hint && !error && (
@@ -109,11 +110,11 @@ export function ConsentField({ error }: { error?: string }) {
           aria-required="true"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "alan-consent-hata" : undefined}
-          className="mt-1 size-[1.1rem] shrink-0 accent-orange-ink"
+          className="mt-1 size-[1.1rem] shrink-0 accent-accent-ink"
         />
         <span>
           Kişisel verilerimin talebime dönüş yapılması amacıyla işlenmesine ilişkin{" "}
-          <Link href="/kvkk" target="_blank" className="link-underline font-medium text-orange-ink">
+          <Link href="/kvkk" target="_blank" className="link-underline font-medium text-accent-ink">
             aydınlatma metnini
           </Link>{" "}
           okudum.
@@ -145,7 +146,7 @@ export function SubmitButton({ pending, children }: { pending: boolean; children
       type="submit"
       disabled={pending}
       aria-disabled={pending}
-      className="group inline-flex items-center gap-3 bg-orange px-6 py-3.5 font-semibold text-ink transition-[background-color,color,transform] duration-150 hover:bg-ink hover:text-paper active:translate-y-px disabled:cursor-wait disabled:opacity-70"
+      className="group inline-flex items-center gap-3 bg-accent px-6 py-3.5 font-semibold text-ink transition-[background-color,color,transform] duration-150 hover:bg-ink hover:text-paper active:translate-y-px disabled:cursor-wait disabled:opacity-70"
     >
       {pending ? (
         <>
@@ -158,9 +159,7 @@ export function SubmitButton({ pending, children }: { pending: boolean; children
       ) : (
         <>
           {children}
-          <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">
-            →
-          </span>
+          <ArrowIcon className="transition-transform duration-200 group-hover:translate-x-1" />
         </>
       )}
     </button>

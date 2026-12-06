@@ -13,12 +13,12 @@ export const services: Service[] = [
   {
     slug: "malzeme-testleri",
     code: "01",
-    title: "Malzeme testleri ve hasar analizi",
+    title: "Mekanik test, metalografi ve hasar analizi",
     summary:
-      "Mekanik test, sertlik, metalografi ve kırık yüzey incelemesi. Numune laboratuvarımıza gelir, sonuç yorumlu raporla döner.",
+      "Çekme, sertlik, darbe, mikroyapı ve kırık yüzey incelemesi. Numune kendi laboratuvarımızda test edilir. Sonuç standart referanslı, yorumlu raporla döner.",
     body: [
       "Bir malzemenin kâğıt üzerinde ne olduğu ile gerçekte ne olduğu her zaman örtüşmez. Sertifikadaki değerleri doğrulamak, partiler arasındaki farkı görmek ya da sahada kırılan bir parçanın nedenini bulmak için ölçmek gerekir.",
-      "Testlerin büyük bölümünü kendi laboratuvarımızda yapıyoruz. Numune hazırlığından rapora kadar süreç tek elde kalıyor; bir sonuç beklenmedik çıktığında aynı numuneye geri dönüp bakabiliyoruz.",
+      "Testlerin büyük bölümünü kendi laboratuvarımızda yapıyoruz. Numune hazırlığından rapora kadar süreç tek elde kalıyor. Bir sonuç beklenmedik çıktığında aynı numuneye geri dönüp bakabiliyoruz.",
     ],
     scope: [
       "Çekme, sertlik ve darbe testleri",
@@ -28,21 +28,21 @@ export const services: Service[] = [
       "Kaplama ve ısıl işlem derinliği ölçümleri",
     ],
     output:
-      "Ölçüm değerleri, kullanılan standart, fotoğraflar ve sonucun parçanız için ne anlama geldiğini açıklayan mühendislik yorumu.",
+      "Numune kimliği, uygulanan standart ve yılı, ölçüm değerleri, fotoğraflar ve sonucun parçanız için ne anlama geldiğini açıklayan mühendislik yorumu.",
     photo: {
-      src: "/images/photos/microscope-objectives.jpg",
-      alt: "Metalografik mikroskobun objektifleri ve numune tablası",
+      src: "/images/photos/service-testing-lab.jpg",
+      alt: "Üniversal çekme test cihazlarının bulunduğu malzeme test laboratuvarı",
     },
   },
   {
     slug: "malzeme-danismanligi",
     code: "02",
-    title: "Malzeme danışmanlığı",
+    title: "Malzeme seçimi ve danışmanlık",
     summary:
-      "Doğru malzemeyi seçmek ya da mevcut malzemeyi yeniden değerlendirmek. Maliyet, dayanım ve üretilebilirlik birlikte ele alınır.",
+      "Yeni bir parça için malzeme ve ısıl işlem seçimi ya da mevcut malzemenin yeniden değerlendirilmesi. Maliyet, dayanım ve üretilebilirlik birlikte ele alınır.",
     body: [
       "Malzeme seçimi çoğu zaman alışkanlıkla yapılır: önceki projede ne kullanıldıysa o. Bu bazen gereğinden pahalı, bazen de sahada yetersiz bir çözüme yol açar.",
-      "Parçanın çalışma koşullarını, üretim yöntemini ve bütçenizi birlikte ele alıyoruz. Gerekirse alternatif malzemeleri test ederek karşılaştırıyoruz; öneriyi varsayıma değil ölçüme dayandırıyoruz.",
+      "Parçanın çalışma koşullarını, üretim yöntemini ve bütçenizi birlikte ele alıyoruz. Gerekirse alternatif malzemeleri test ederek karşılaştırıyoruz. Öneriyi varsayıma değil ölçüme dayandırıyoruz.",
     ],
     scope: [
       "Uygulamaya göre malzeme ve ısıl işlem seçimi",
@@ -53,14 +53,14 @@ export const services: Service[] = [
     output:
       "Gerekçeli malzeme önerisi, alternatiflerin karşılaştırma tablosu ve gerekiyorsa doğrulama testi planı.",
     photo: {
-      src: "/images/photos/parts-on-drawings.jpg",
-      alt: "Teknik resimlerin üzerinde duran iki işlenmiş metal parça",
+      src: "/images/photos/service-steel-stock.jpg",
+      alt: "Depo raflarında farklı kesitlerde çelik çubuk ve profiller",
     },
   },
   {
     slug: "ar-ge",
     code: "03",
-    title: "Ar-Ge ve ürün geliştirme",
+    title: "Ar-Ge ve karakterizasyon",
     summary:
       "Yeni bir ürün, malzeme ya da üretim yöntemi geliştirirken deney tasarımı, karakterizasyon ve teknik problem çözme.",
     body: [
@@ -76,16 +76,16 @@ export const services: Service[] = [
     output:
       "Deney planı, ara ve nihai karakterizasyon raporları, bir sonraki iterasyon için somut öneriler.",
     photo: {
-      src: "/images/photos/lathe-machining.jpg",
-      alt: "Torna tezgâhında işlenen metal mil",
+      src: "/images/photos/service-lathe-closeup.jpg",
+      alt: "CNC torna tezgâhında işlenen metal milin yakın çekimi",
     },
   },
   {
     slug: "tedarikci-kalitesi",
     code: "04",
-    title: "Kalite ve tedarikçi kalitesi",
+    title: "Tedarikçi kalitesi ve malzeme kabul",
     summary:
-      "Gelen malzemenin kabul kontrolü, sertifika incelemesi ve uygunsuzlukların teknik değerlendirmesi.",
+      "Gelen malzemenin kabul testi, sertifika (EN 10204 3.1) incelemesi ve uygunsuz partilerin teknik değerlendirmesi.",
     body: [
       "Hatalı bir parti çoğu zaman üretim hattında, hatta müşteride fark edilir. O noktada maliyet çoktan oluşmuştur.",
       "Malzeme kabul kriterlerinizi birlikte tanımlıyor, şüpheli partileri test ediyor ve tedarikçinizle yapacağınız görüşmede kullanabileceğiniz teknik veriyi hazırlıyoruz.",
@@ -99,8 +99,8 @@ export const services: Service[] = [
     output:
       "Kabul kriterleri, parti bazlı test raporları ve uygunsuzluk durumunda tedarikçiye iletilecek teknik değerlendirme.",
     photo: {
-      src: "/images/photos/factory-interior.jpg",
-      alt: "Ağır sanayi tesisinin iç mekânı, vinçler ve çelik konstrüksiyon",
+      src: "/images/photos/service-caliper-inspection.jpg",
+      alt: "Dijital kumpasla bir parçanın ölçülmesi",
     },
   },
 ];
@@ -175,55 +175,10 @@ export type Sector = {
 
 export const sectors: Sector[] = [
   {
-    slug: "sivil-havacilik",
-    title: "Sivil havacılık",
-    lead: "Küçük bir malzeme sapması, büyük bir güvenlik sorusuna dönüşebilir.",
-    body: "Havacılıkta izlenebilirlik ve tekrarlanabilirlik pazarlık konusu değildir. Alüminyum, titanyum ve yüksek dayanımlı çelik parçalarda malzeme doğrulama, mikroyapı kontrolü ve hasar incelemesi yapıyoruz.",
-    topics: [
-      "Al ve Ti alaşımlarında mikroyapı kontrolü",
-      "Isıl işlem doğrulaması",
-      "Bakım sırasında bulunan hasarların incelenmesi",
-    ],
-    photo: {
-      src: "/images/photos/aviation-turbine.jpg",
-      alt: "Yolcu uçağı motorunun fan kanatları ve göbeği",
-    },
-  },
-  {
-    slug: "savunma",
-    title: "Savunma ve askeri havacılık",
-    lead: "Şartnameye uygunluk ve belgelenebilir sonuç.",
-    body: "Savunma projelerinde her test sonucunun arkasında izlenebilir bir kayıt olması gerekir. Numune kabulünden rapora kadar her adımı belgeliyor, gizlilik gerektiren işlerde erişimi proje ekibiyle sınırlı tutuyoruz.",
-    topics: [
-      "Şartname bazlı malzeme kabul testleri",
-      "Kaynaklı birleştirmelerin değerlendirilmesi",
-      "Prototip parçaların karakterizasyonu",
-    ],
-    photo: {
-      src: "/images/photos/jet-engine-closeup.jpg",
-      alt: "Jet motoru türbininin siyah beyaz yakın çekimi",
-    },
-  },
-  {
-    slug: "denizcilik",
-    title: "Denizcilik ve gemi inşa",
-    lead: "Tuzlu su, titreşim ve yıllarca süren servis ömrü.",
-    body: "Deniz ortamı malzemeyi korozyon ve yorulmayla aynı anda zorlar. Gemi inşa ve yan sanayide sac, profil, kaynak ve bağlantı elemanlarında test ve hasar analizi yapıyoruz.",
-    topics: [
-      "Gemi inşa çeliklerinde darbe ve çekme testleri",
-      "Kaynak bölgesi metalografisi",
-      "Korozyon kaynaklı hasarların incelenmesi",
-    ],
-    photo: {
-      src: "/images/photos/shipyard-tug.jpg",
-      alt: "Limanda konteyner gemisi, vinçler ve römorkörler",
-    },
-  },
-  {
     slug: "endustriyel-uretim",
     title: "Endüstriyel üretim",
-    lead: "Makine parçasından çelik konstrüksiyona.",
-    body: "Otomotiv yan sanayi, makine imalatı, enerji ekipmanları ve döküm–dövme tesisleri en sık çalıştığımız alanlar. Buradaki sorular genelde nettir: bu parti neden farklı davranıyor, bu parça neden erken kırıldı?",
+    lead: "Gelen malzeme kontrolü, ısıl işlem sonrası sertlik, kaynaklı birleştirmeler ve üretimde çıkan çatlaklar.",
+    body: "Otomotiv yan sanayi, makine imalatı, enerji ekipmanları ve döküm–dövme tesisleri hizmet verdiğimiz başlıca alanlar. Buradaki sorular genelde nettir: bu parti neden farklı davranıyor, bu parça neden erken kırıldı?",
     topics: [
       "Gelen malzeme kontrolü",
       "Isıl işlem ve yüzey sertleştirme doğrulaması",
@@ -232,6 +187,51 @@ export const sectors: Sector[] = [
     photo: {
       src: "/images/photos/steel-mill-ladle.jpg",
       alt: "Çelikhanede vinçle taşınan sıvı metal potası",
+    },
+  },
+  {
+    slug: "sivil-havacilik",
+    title: "Sivil havacılık",
+    lead: "Alüminyum, titanyum ve yüksek dayanımlı çelik parçalarda malzeme doğrulama ve hasar incelemesi.",
+    body: "Havacılıkta izlenebilirlik ve tekrarlanabilirlik pazarlık konusu değildir. Alüminyum, titanyum ve yüksek dayanımlı çelik parçalarda malzeme doğrulama, mikroyapı kontrolü ve hasar incelemesi yapıyoruz.",
+    topics: [
+      "Al ve Ti alaşımlarında mikroyapı kontrolü",
+      "Isıl işlem doğrulaması",
+      "Bakım sırasında bulunan hasarların incelenmesi",
+    ],
+    photo: {
+      src: "/images/photos/jet-engine-closeup.jpg",
+      alt: "Jet motoru türbininin siyah beyaz yakın çekimi",
+    },
+  },
+  {
+    slug: "savunma-sanayi",
+    title: "Savunma sanayi",
+    lead: "Şartnamede istenen testler, kaynak değerlendirmesi ve her numune için izlenebilir kayıt.",
+    body: "Zırh çeliklerinden kaynaklı gövde yapılarına kadar savunma projelerinde her malzemenin şartnameye uygunluğu belgelenmelidir. Kara araçları, silah sistemleri ve alt sistem tedarikçileri için malzeme kabul testleri, kaynak değerlendirmesi ve hasar analizi yapıyoruz.",
+    topics: [
+      "Zırh ve yüksek dayanımlı çeliklerde mekanik testler",
+      "Kaynaklı gövde yapılarının değerlendirilmesi",
+      "Prototip ve ilk numune parçaların karakterizasyonu",
+    ],
+    photo: {
+      src: "/images/photos/defense-helicopter-rotor.jpg",
+      alt: "Askerî helikopterin rotor göbeği ve motor hava girişlerinin önden görünümü",
+    },
+  },
+  {
+    slug: "denizcilik",
+    title: "Denizcilik ve gemi inşa",
+    lead: "Sac, profil ve kaynak bölgelerinde test, korozyon ve yorulma kaynaklı hasarların incelenmesi.",
+    body: "Deniz ortamı malzemeyi korozyon ve yorulmayla aynı anda zorlar. Gemi inşa ve yan sanayide sac, profil, kaynak ve bağlantı elemanlarında test ve hasar analizi yapıyoruz.",
+    topics: [
+      "Gemi inşa çeliklerinde darbe ve çekme testleri",
+      "Kaynak bölgesi metalografisi",
+      "Korozyon kaynaklı hasarların incelenmesi",
+    ],
+    photo: {
+      src: "/images/photos/shipbuilding-dry-dock.jpg",
+      alt: "Kuru havuzda inşa hâlindeki geminin kırmızı gövdesi ve iskeleler",
     },
   },
 ];
@@ -245,7 +245,7 @@ export const processSteps = [
   {
     code: "B",
     title: "Teklif ve test planı",
-    text: "Hangi testlerin gerektiğini, kaç numune alınacağını, süreyi ve fiyatı yazılı olarak iletiriz. Emin olmadığımız bir nokta varsa önce telefonla konuşuruz.",
+    text: "Hangi testlerin hangi standarda göre yapılacağını, numune sayısını, teslim tarihini ve fiyatı yazılı olarak iletiriz. Belirsiz bir nokta varsa önce telefonla konuşuruz.",
   },
   {
     code: "C",
@@ -254,8 +254,8 @@ export const processSteps = [
   },
   {
     code: "D",
-    title: "Rapor",
-    text: "Ölçüm sonuçları, fotoğraflar ve yorum. Raporu birlikte üzerinden geçmek isterseniz bir görüşme ayarlarız.",
+    title: "Rapor ve değerlendirme",
+    text: "Ölçüm sonuçları, uygulanan standartlar, fotoğraflar ve mühendislik yorumu. Raporu birlikte üzerinden geçmek isterseniz bir görüşme ayarlarız."
   },
 ];
 
@@ -266,7 +266,7 @@ export const customerQuestions = [
     href: "/hizmetler#malzeme-testleri",
   },
   {
-    question: "Tedarikçi sertifikası 42 CrMo4 diyor. Gerçekten öyle mi?",
+    question: "Tedarikçi sertifikası 42CrMo4 diyor. Gerçekten öyle mi?",
     answer: "Malzeme doğrulama",
     href: "/hizmetler#malzeme-testleri",
   },

@@ -14,26 +14,24 @@ export default async function SiteFooter() {
   const year = await currentYear();
 
   return (
-    <footer className="bg-ink-2 text-steel-light">
-      <div className="shell grid gap-12 py-16 md:grid-cols-12 md:py-20">
-        <div className="md:col-span-4">
+    <footer className="border-t border-paper/15 bg-ink-2 text-steel-light">
+      <div className="shell grid gap-8 pt-10 pb-4 md:grid-cols-12 md:pt-12">
+        {/* Logo, sloganla aynı genişlikte: w-0 + min-w-full genişliği slogan belirler */}
+        <div className="flex w-max flex-col md:col-span-4 md:self-center">
           <Image
             src="/images/logo-white.png"
             alt="Nasvel"
             width={640}
             height={200}
-            sizes="160px"
-            className="h-9 w-auto"
+            sizes="260px"
+            className="h-auto w-0 min-w-full"
           />
-          <p lang="en" className="label-mono mt-3 text-orange">{site.slogan}</p>
-          <p className="mt-6 max-w-xs text-[0.95rem] leading-relaxed">
-            Metalik malzemeler için test, hasar analizi ve mühendislik danışmanlığı.
-          </p>
+          <p lang="en" className="slogan mt-3 text-paper">{site.slogan}</p>
         </div>
 
         <nav aria-label="Hizmetler" className="md:col-span-3 md:col-start-6">
-          <h2 className="label-mono text-paper">Hizmetler</h2>
-          <ul className="mt-4 space-y-2.5 text-[0.95rem]">
+          <h2 className="label-caps text-paper">Hizmetler</h2>
+          <ul className="mt-3 space-y-1.5 text-small">
             {services.map((service) => (
               <li key={service.slug}>
                 <Link href={`/hizmetler#${service.slug}`} className="transition-colors hover:text-paper">
@@ -45,8 +43,8 @@ export default async function SiteFooter() {
         </nav>
 
         <nav aria-label="Kurumsal" className="md:col-span-2">
-          <h2 className="label-mono text-paper">Kurumsal</h2>
-          <ul className="mt-4 space-y-2.5 text-[0.95rem]">
+          <h2 className="label-caps text-paper">Kurumsal</h2>
+          <ul className="mt-3 space-y-1.5 text-small">
             {mainNav
               .filter((item) => item.href !== "/hizmetler")
               .map((item) => (
@@ -56,28 +54,23 @@ export default async function SiteFooter() {
                   </Link>
                 </li>
               ))}
-            <li>
-              <Link href="/teklif-al" className="text-orange transition-colors hover:text-paper">
-                Teklif al
-              </Link>
-            </li>
           </ul>
         </nav>
 
         <div className="md:col-span-2">
-          <h2 className="label-mono text-paper">İletişim</h2>
+          <h2 className="label-caps text-paper">İletişim</h2>
           <a
             href={`mailto:${site.email}`}
-            className="link-underline mt-4 inline-block text-paper"
+            className="link-underline mt-3 inline-block text-paper"
           >
             {site.email}
           </a>
           {legalRows.length > 0 && (
-            <dl className="mt-6 space-y-2 text-sm">
+            <dl className="mt-4 space-y-2 text-sm">
               {legalRows.map((row) => (
                 <div key={row.label}>
-                  <dt className="label-mono text-[0.68rem] text-steel-light/70">{row.label}</dt>
-                  <dd className="text-steel-light">{row.value}</dd>
+                  <dt className="label-caps text-[0.68rem] text-paper/80">{row.label}</dt>
+                  <dd className="text-paper/80">{row.value}</dd>
                 </div>
               ))}
             </dl>
@@ -85,8 +78,8 @@ export default async function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-line-dark">
-        <div className="shell flex flex-col gap-3 py-6 text-sm md:flex-row md:items-center md:justify-between">
+      <div className="border-t border-paper/15">
+        <div className="shell flex flex-col gap-2 py-4 text-sm md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {site.legalName}
           </p>

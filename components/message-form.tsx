@@ -19,13 +19,13 @@ export default function MessageForm() {
 
   if (result.status === "success") {
     return (
-      <div ref={successRef} tabIndex={-1} role="status" className="border-t-4 border-orange bg-white p-8 outline-none">
+      <div ref={successRef} tabIndex={-1} role="status" className="border-t-4 border-accent bg-white p-8 outline-none">
         <h2 className="text-2xl font-semibold">Mesajınız iletildi.</h2>
         <p className="mt-3 text-steel">
           Referans: <span className="font-mono text-ink">{result.reference}</span>. En kısa
           sürede e-posta ile dönüş yapacağız.
         </p>
-        <button type="button" onClick={reset} className="link-underline mt-6 font-medium text-orange-ink">
+        <button type="button" onClick={reset} className="link-underline mt-6 font-medium text-accent-ink">
           Yeni mesaj yaz
         </button>
       </div>
