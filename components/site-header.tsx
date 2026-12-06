@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { mainNav, site } from "@/lib/site";
+import { ArrowIcon } from "@/components/ui";
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -25,20 +26,11 @@ export default function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-sm supports-[backdrop-filter]:bg-paper/85">
-      <div className="hidden bg-ink text-steel-light md:block">
-        <div className="shell flex h-8 items-center justify-between">
-          <p className="label-mono">Malzeme testi · Hasar analizi · Mühendislik danışmanlığı</p>
-          <a href={`mailto:${site.email}`} className="label-mono normal-case transition-colors hover:text-paper">
-            {site.email}
-          </a>
-        </div>
-      </div>
-
+    <header className="sticky top-0 z-50 border-b border-line-dark bg-ink-2 text-paper">
       <div className="shell flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
         <Link href="/" className="shrink-0" aria-label="Nasvel ana sayfa">
           <Image
-            src="/images/logo.png"
+            src="/images/logo-white.png"
             alt="Nasvel"
             width={640}
             height={200}
@@ -57,10 +49,10 @@ export default function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative px-3 py-2 text-[0.95rem] transition-colors after:absolute after:inset-x-3 after:-bottom-[1px] after:h-0.5 after:origin-left after:bg-orange after:transition-transform after:duration-200 ${
+                    className={`nav-caps relative px-3.5 py-3 transition-colors after:absolute after:inset-x-3.5 after:bottom-0 after:h-0.5 after:origin-left after:bg-accent after:transition-transform after:duration-200 ${
                       active
-                        ? "text-ink after:scale-x-100"
-                        : "text-steel after:scale-x-0 hover:text-ink hover:after:scale-x-100"
+                        ? "text-paper after:scale-x-100"
+                        : "text-paper after:scale-x-0 hover:text-accent hover:after:scale-x-100"
                     }`}
                   >
                     {item.label}
@@ -72,26 +64,32 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <a
+            href={`mailto:${site.email}`}
+            className="mr-3 hidden font-display text-[0.875rem] font-medium text-paper transition-colors hover:text-accent xl:inline"
+          >
+            {site.email}
+          </a>
           <Link
             href="/teklif-al"
-            className="hidden items-center gap-2 bg-orange px-4 py-2.5 text-[0.95rem] font-semibold text-ink transition-[background-color,transform] duration-150 hover:bg-ink hover:text-paper active:translate-y-px sm:inline-flex"
+            className="hidden items-center nav-caps gap-2 bg-accent px-5 py-3.5 text-ink transition-[background-color,color,transform] duration-150 hover:bg-paper active:translate-y-px sm:inline-flex"
           >
-            Teklif al
-            <span aria-hidden="true">→</span>
+            Teklif iste
+            <ArrowIcon />
           </Link>
           <button
             type="button"
-            className="inline-flex h-10 items-center gap-2 border border-ink/20 px-3 text-sm font-medium lg:hidden"
+            className="inline-flex h-10 items-center gap-2 nav-caps border border-paper/40 px-3 lg:hidden"
             aria-expanded={open}
             aria-controls="mobil-menu"
             onClick={() => setOpenFor(open ? null : pathname)}
           >
             <span className="relative block h-3 w-4" aria-hidden="true">
               <span
-                className={`absolute left-0 h-0.5 w-4 bg-ink transition-transform duration-200 ${open ? "top-[5px] rotate-45" : "top-0"}`}
+                className={`absolute left-0 h-0.5 w-4 bg-paper transition-transform duration-200 ${open ? "top-[5px] rotate-45" : "top-0"}`}
               />
               <span
-                className={`absolute left-0 h-0.5 w-4 bg-ink transition-transform duration-200 ${open ? "top-[5px] -rotate-45" : "top-[10px]"}`}
+                className={`absolute left-0 h-0.5 w-4 bg-paper transition-transform duration-200 ${open ? "top-[5px] -rotate-45" : "top-[10px]"}`}
               />
             </span>
             {open ? "Kapat" : "Menü"}
@@ -103,27 +101,27 @@ export default function SiteHeader() {
         id="mobil-menu"
         aria-label="Mobil menü"
         hidden={!open}
-        className="border-t border-line bg-paper lg:hidden"
+        className="border-t border-line-dark bg-ink-2 lg:hidden"
       >
-        <ul className="shell divide-y divide-line">
+        <ul className="shell divide-y divide-line-dark">
           {mainNav.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                className="flex items-center justify-between py-4 text-lg aria-[current=page]:text-orange-ink"
+                className="flex items-center justify-between py-4 font-display text-lg font-semibold aria-[current=page]:text-accent"
               >
                 {item.label}
-                <span aria-hidden="true" className="text-steel">→</span>
+                <ArrowIcon className="text-steel-light" />
               </Link>
             </li>
           ))}
           <li className="py-5">
             <Link
               href="/teklif-al"
-              className="flex items-center justify-center gap-2 bg-orange px-4 py-3 font-semibold text-ink"
+              className="flex items-center nav-caps justify-center gap-2 bg-accent px-4 py-4 text-ink"
             >
-              Teklif al <span aria-hidden="true">→</span>
+              Teklif iste <ArrowIcon />
             </Link>
           </li>
         </ul>

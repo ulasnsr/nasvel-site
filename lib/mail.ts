@@ -22,21 +22,21 @@ function renderHtml({ subject, rows, body }: Mail) {
     .map(
       ([label, value]) => `
         <tr>
-          <td style="padding:8px 12px;border-bottom:1px solid #e3e0d8;color:#5b6670;width:180px;vertical-align:top">${escapeHtml(label)}</td>
-          <td style="padding:8px 12px;border-bottom:1px solid #e3e0d8;color:#262938">${escapeHtml(value || "—")}</td>
+          <td style="padding:8px 12px;border-bottom:1px solid #eae5dc;color:#5b6066;width:180px;vertical-align:top">${escapeHtml(label)}</td>
+          <td style="padding:8px 12px;border-bottom:1px solid #eae5dc;color:#16191d">${escapeHtml(value || "—")}</td>
         </tr>`,
     )
     .join("");
 
   const bodyBlock = body
-    ? `<h3 style="margin:24px 0 8px;font-size:14px;color:#262938">${escapeHtml(body.label)}</h3>
-       <p style="margin:0;white-space:pre-wrap;line-height:1.6;color:#262938">${escapeHtml(body.text)}</p>`
+    ? `<h3 style="margin:24px 0 8px;font-size:14px;color:#16191d">${escapeHtml(body.label)}</h3>
+       <p style="margin:0;white-space:pre-wrap;line-height:1.6;color:#16191d">${escapeHtml(body.text)}</p>`
     : "";
 
   return `<!doctype html>
-<html lang="tr"><body style="margin:0;padding:24px;background:#f3f1ec;font-family:Arial,Helvetica,sans-serif;font-size:14px">
-  <div style="max-width:640px;margin:0 auto;background:#ffffff;border-top:4px solid #e3840a;padding:24px">
-    <h2 style="margin:0 0 16px;font-size:18px;color:#262938">${escapeHtml(subject)}</h2>
+<html lang="tr"><body style="margin:0;padding:24px;background:#f6f3ee;font-family:Arial,Helvetica,sans-serif;font-size:14px">
+  <div style="max-width:640px;margin:0 auto;background:#ffffff;border-top:4px solid #e8731c;padding:24px">
+    <h2 style="margin:0 0 16px;font-size:18px;color:#16191d">${escapeHtml(subject)}</h2>
     <table style="border-collapse:collapse;width:100%">${tableRows}</table>
     ${bodyBlock}
   </div>

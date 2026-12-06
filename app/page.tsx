@@ -1,112 +1,122 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  customerQuestions,
-  inHouseTests,
-  processSteps,
-  sectors,
-  services,
-} from "@/lib/content";
-import { site } from "@/lib/site";
-import { ButtonLink, Marker, QuoteBand } from "@/components/ui";
-
-const sampleReport = [
-  ["Sertlik HV10", "312 ± 4"],
-  ["Rm (MPa)", "1 040"],
-  ["Rp0,2 (MPa)", "905"],
-  ["A (%)", "14,5"],
-];
+import { customerQuestions, inHouseTests, processSteps, sectors, services } from "@/lib/content";
+import { isVisible } from "@/lib/verification";
+import { Unverified } from "@/components/pending";
+import HeroLattice from "@/components/hero-lattice";
+import { ArrowIcon, ButtonLink, QuoteBand, SectionHeader, TextLink } from "@/components/ui";
 
 export default function HomePage() {
   return (
     <>
-      <Intro />
+      <Hero />
+      <Founder />
       <Questions />
       <Laboratory />
-      <ServiceIndex />
       <Process />
       <Sectors />
+      <Assurance />
       <QuoteBand
-        title="Elinizde bir parça, bir soru ya da bir şartname varsa başlayabiliriz."
-        text={`Formu doldurun, ${site.quoteResponse} test planı ve fiyatla dönelim. Neye ihtiyacınız olduğundan emin değilseniz, bunu da yazmanız yeterli.`}
+        title="Teklif için parçayı ve ihtiyacınızı yazın."
+        text={
+          <p>
+            Formu doldurun, test planı ve fiyatla dönelim. Ne istediğinizden emin değilseniz
+            durumu anlatmanız yeterli.
+          </p>
+        }
       />
     </>
   );
 }
 
-function Intro() {
+function Hero() {
   return (
-    <section className="overflow-hidden border-b border-line">
-      <div className="shell grid gap-12 pt-12 pb-16 md:pt-16 lg:grid-cols-12 lg:gap-8 lg:pb-24">
-        <div className="lg:col-span-6 lg:pt-10">
-          <Marker>Malzeme laboratuvarı ve mühendislik danışmanlığı</Marker>
-          <h1 className="mt-7 text-display font-semibold">
-            Malzemeyi ölçüyoruz. Sonucun ne anlama geldiğini de yazıyoruz.
+    <section aria-labelledby="giris-baslik" className="relative isolate overflow-hidden hero-bg text-paper">
+      <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0 -z-10" />
+      <HeroLattice className="absolute inset-0 -z-10" />
+
+      <div className="shell flex flex-col pt-10 lg:min-h-[calc(100svh-4.5rem-6rem)] lg:pt-14">
+        <div className="max-w-[46rem] pt-52 pb-16 pl-5 sm:pt-56 lg:my-auto lg:py-20 lg:pl-10">
+          <h1 id="giris-baslik" className="text-hero">
+            Metal malzeme testi ve hasar analizi
           </h1>
-          <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-steel">
-            Nasvel, sanayi kuruluşları için metalik malzeme testi, hasar analizi ve
-            malzeme danışmanlığı yapan bir mühendislik firması. Testlerin büyük
-            bölümü kendi laboratuvarımızda yapılıyor. Rapor ise yalnızca bir değer
-            tablosu değil; kararınızı verebilmeniz için gereken yorumu da içeriyor.
+          <p className="lead mt-7 max-w-xl text-paper/80">
+            İzmir&apos;de mekanik test, metalografi ve hasar analizi yapıyoruz. Parçayı ve sorunu
+            anlatın, hangi testlerin gerektiğini birlikte belirleyelim.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href="/teklif-al">Teklif al</ButtonLink>
-            <ButtonLink href="/laboratuvar" variant="outline">
-              Laboratuvarı inceleyin
-            </ButtonLink>
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <ButtonLink href="/teklif-al">Teklif iste</ButtonLink>
+            <TextLink href="/laboratuvar#gonderim-baslik" tone="dark">
+              Numune nasıl gönderilir?
+            </TextLink>
           </div>
-
-          <dl className="mt-14 grid max-w-lg grid-cols-2 gap-x-8 gap-y-5 border-t border-line pt-6 sm:grid-cols-3">
-            <div>
-              <dt className="label-mono text-steel">Teklif</dt>
-              <dd className="mt-1 font-medium">{site.quoteResponse}</dd>
-            </div>
-            <div>
-              <dt className="label-mono text-steel">Test</dt>
-              <dd className="mt-1 font-medium">Kendi laboratuvarımızda</dd>
-            </div>
-            <div className="col-span-2 sm:col-span-1">
-              <dt className="label-mono text-steel">Rapor</dt>
-              <dd className="mt-1 font-medium">Ölçüm ve yorum birlikte</dd>
-            </div>
-          </dl>
         </div>
+      </div>
 
-        <div className="relative lg:col-span-6 lg:col-start-7">
-          <div className="relative aspect-[4/5] w-full overflow-hidden bg-paper-2 sm:aspect-[5/4] lg:aspect-[4/5] lg:-mr-24 lg:w-[calc(100%+6rem)]">
-            <Image
-              src="/images/photos/lab-microscope-focus.jpg"
-              alt="Laboratuvarda mikroskobun odağını ayarlayan bir teknisyenin eli"
-              fill
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
+      <nav aria-label="Hizmet alanları" className="bg-stage-2">
+        <ul className="shell grid sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((service) => (
+            <li
+              key={service.slug}
+              className="border-b border-stage-2-line last:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:first:border-l"
+            >
+              <Link
+                href={`/hizmetler#${service.slug}`}
+                className="group relative flex h-full items-start justify-between gap-4 px-5 py-5 transition-[background-color,box-shadow] duration-200 hover:bg-paper/[0.07] hover:shadow-[inset_0_0_0_1px_var(--color-accent)] lg:px-10 lg:py-7"
+              >
+                <span className="font-display text-lg leading-snug font-semibold [font-stretch:88%]">
+                  {service.title}
+                </span>
+                <ArrowIcon className="mt-1.5 size-[1.15em] text-accent transition-transform duration-200 ease-snap group-hover:translate-x-1" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </section>
+  );
+}
 
-          <figure className="relative -mt-20 ml-4 w-[17rem] border border-line bg-white p-5 shadow-[0_1px_0_rgba(38,41,56,0.08),0_18px_40px_-24px_rgba(38,41,56,0.45)] sm:ml-8 lg:absolute lg:bottom-10 lg:-left-14 lg:mt-0 lg:ml-0">
-            <figcaption className="flex items-baseline justify-between border-b border-line pb-3">
-              <span className="label-mono text-steel">Numune N-0418</span>
-              <span className="label-mono text-orange-ink">42CrMo4 · Q+T</span>
-            </figcaption>
-            <table className="mt-3 w-full font-mono text-[0.8rem]">
-              <caption className="sr-only">Örnek rapor satırları</caption>
-              <tbody>
-                {sampleReport.map(([label, value]) => (
-                  <tr key={label} className="border-b border-dashed border-line last:border-0">
-                    <th scope="row" className="py-1.5 text-left font-normal text-steel">
-                      {label}
-                    </th>
-                    <td className="py-1.5 text-right tabular-nums">{value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="mt-3 text-[0.8rem] leading-snug text-steel">
-              Rm, şartname alt sınırına yakın. Isıl işlem kayıtları istendi.
+function Founder() {
+  return (
+    <section aria-labelledby="kurucu-baslik" className="border-b border-line">
+      <div className="shell grid gap-10 py-16 md:grid-cols-12 md:py-20">
+        <div className="md:col-span-7">
+          <h2 id="kurucu-baslik" className="text-h2 font-semibold">
+            NASVEL&apos;i neden kurdum
+          </h2>
+          <div className="mt-6 max-w-copy space-y-4 text-body text-ink/85">
+            <p>
+              Ben Ulaş Nasır. 2025&apos;te metalurji ve malzeme mühendisliğinden mezun oldum.
+              Kaynak mühendisiyim ve tahribatsız muayenede Seviye 3 sertifikalarım var.
             </p>
-          </figure>
+            <p>
+              NASVEL&apos;i sektörde gördüğüm bir eksiklik yüzünden kurdum. Bir parça kırıldığında ya
+              da bir malzemeden şüphelenildiğinde, testi yapan ile sonucu yorumlayan çoğu zaman
+              aynı kişi olmuyor. Burada ikisini birlikte yapıyoruz. Numuneyi test ediyoruz ve
+              sonucun parçanız için ne anlama geldiğini açıkça yazıyoruz.
+            </p>
+          </div>
         </div>
+
+        <dl className="self-end text-small md:col-span-4 md:col-start-9">
+          <div className="border-t border-ink py-3">
+            <dt className="text-steel">Kurucu</dt>
+            <dd className="font-semibold">Ulaş Nasır</dd>
+          </div>
+          <div className="border-t border-line py-3">
+            <dt className="text-steel">Eğitim</dt>
+            <dd className="font-semibold">Metalurji ve Malzeme Mühendisliği, 2025</dd>
+          </div>
+          <div className="border-t border-line py-3">
+            <dt className="text-steel">Kaynak</dt>
+            <dd className="font-semibold">Uluslararası Kaynak Mühendisi (IWE)</dd>
+          </div>
+          <div className="border-y border-line py-3">
+            <dt className="text-steel">Tahribatsız muayene</dt>
+            <dd className="font-semibold">NDT Seviye 3, EN ISO 9712</dd>
+          </div>
+        </dl>
       </div>
     </section>
   );
@@ -115,143 +125,29 @@ function Intro() {
 function Questions() {
   return (
     <section className="bg-paper-2" aria-labelledby="sorular-baslik">
-      <div className="shell grid gap-10 py-20 md:grid-cols-12 md:py-28">
+      <div className="shell grid gap-10 py-section md:grid-cols-12 lg:py-section-lg">
         <div className="md:col-span-4">
           <div className="md:sticky md:top-32">
-            <Marker>Nereden başlanır</Marker>
-            <h2 id="sorular-baslik" className="mt-6 text-3xl font-semibold md:text-4xl">
-              Çoğu iş bir soruyla başlar.
-            </h2>
-            <p className="mt-5 max-w-xs text-steel">
-              Hangi testin gerektiğini bilmeniz gerekmiyor. Sorunu anlatın, gerisini
-              birlikte planlarız.
-            </p>
+            <SectionHeader id="sorular-baslik" title="Bize en sık gelen sorular">
+              <p>Hangi testi istediğinizi bilmeniz gerekmiyor. Sorunu anlatmanız yeterli.</p>
+            </SectionHeader>
+            <div className="mt-8">
+              <TextLink href="/teklif-al">Sorunuzu yazın</TextLink>
+            </div>
           </div>
         </div>
 
-        <ol className="border-t border-ink/15 md:col-span-7 md:col-start-6">
-          {customerQuestions.map((item, index) => (
+        <ul className="border-t border-ink/15 md:col-span-7 md:col-start-6">
+          {customerQuestions.map((item) => (
             <li key={item.question} className="border-b border-ink/15">
               <Link
                 href={item.href}
-                className="group grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-2 py-6 transition-colors hover:bg-white/60 sm:grid-cols-[2.5rem_1fr_auto] sm:items-baseline sm:px-3"
+                className="group grid gap-y-2 border-l-2 border-transparent py-6 pl-4 transition-[background-color,border-color] duration-200 hover:border-accent hover:bg-white/70 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-x-6 sm:px-4"
               >
-                <span className="label-mono text-steel">{String(index + 1).padStart(2, "0")}</span>
-                <span className="text-lg leading-snug md:text-xl">“{item.question}”</span>
-                <span className="col-start-2 label-mono text-orange-ink sm:col-start-3 sm:text-right">
+                <span className="text-lg leading-snug font-semibold md:text-xl">{item.question}</span>
+                <span className="text-small font-semibold whitespace-nowrap text-accent-ink sm:text-right">
                   {item.answer}
-                  <span aria-hidden="true" className="ml-2 inline-block transition-transform duration-200 group-hover:translate-x-1">
-                    →
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-function Laboratory() {
-  return (
-    <section className="bg-ink text-paper" aria-labelledby="lab-baslik">
-      <div className="shell grid gap-12 py-20 md:py-28 lg:grid-cols-12 lg:gap-8">
-        <div className="relative lg:col-span-5">
-          <div className="relative aspect-[4/3] overflow-hidden lg:aspect-[3/4]">
-            <Image
-              src="/images/photos/lab-workbench.jpg"
-              alt="Mikroskop ve ölçüm cihazlarının bulunduğu laboratuvar tezgâhı"
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <p className="label-mono mt-3 text-steel-light">Temsilî görsel</p>
-        </div>
-
-        <div className="lg:col-span-6 lg:col-start-7 lg:pt-6">
-          <Marker tone="light">Laboratuvar</Marker>
-          <h2 id="lab-baslik" className="mt-6 text-3xl font-semibold md:text-[2.6rem]">
-            Numuneniz başka bir yere gönderilmiyor.
-          </h2>
-          <div className="mt-6 max-w-lg space-y-4 text-steel-light">
-            <p>
-              Mekanik testleri, sertlik ölçümlerini ve metalografiyi kendi
-              laboratuvarımızda yapıyoruz. Numune kabulünden rapora kadar her adımı
-              aynı ekip yürütüyor.
-            </p>
-            <p>
-              Beklenmedik bir sonuç çıktığında aynı numuneye dönüp yeniden bakabiliyoruz.
-              Dışarıya iş gönderen bir aracıda bu çoğu zaman mümkün olmaz.
-            </p>
-          </div>
-
-          <ul className="mt-10 border-t border-line-dark">
-            {inHouseTests.slice(0, 5).map((test) => (
-              <li
-                key={test.name}
-                className="grid gap-1 border-b border-line-dark py-3.5 sm:grid-cols-[1fr_auto] sm:gap-6"
-              >
-                <span className="font-medium text-paper">{test.name}</span>
-                <span className="font-mono text-[0.8rem] text-steel-light">{test.standards}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <ButtonLink href="/laboratuvar" variant="outline-light">
-              Tüm test listesi
-            </ButtonLink>
-            <p className="max-w-xs text-sm text-steel-light">
-              SEM, kimyasal analiz gibi özel testler için anlaşmalı laboratuvarlarla
-              çalışıyoruz.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ServiceIndex() {
-  return (
-    <section aria-labelledby="hizmetler-baslik">
-      <div className="shell py-20 md:py-28">
-        <div className="grid gap-6 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-6">
-            <Marker>Hizmetler</Marker>
-            <h2 id="hizmetler-baslik" className="mt-6 text-3xl font-semibold md:text-4xl">
-              Dört alanda çalışıyoruz.
-            </h2>
-          </div>
-          <p className="text-steel md:col-span-4 md:col-start-9">
-            Birçok iş bunlardan birden fazlasını kapsar. Örneğin bir hasar analizi
-            çoğu zaman malzeme önerisiyle sonuçlanır.
-          </p>
-        </div>
-
-        <ul className="mt-12 border-t border-ink">
-          {services.map((service) => (
-            <li key={service.slug} className="border-b border-line">
-              <Link
-                href={`/hizmetler#${service.slug}`}
-                className="group relative grid gap-3 py-8 md:grid-cols-12 md:gap-8 md:py-10"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 left-0 h-0.5 w-0 bg-orange transition-[width] duration-300 ease-snap group-hover:w-full"
-                />
-                <span className="label-mono text-steel md:col-span-1 md:pt-2">{service.code}</span>
-                <h3 className="text-2xl font-semibold transition-transform duration-300 ease-snap group-hover:translate-x-1 md:col-span-5 md:text-[1.7rem]">
-                  {service.title}
-                </h3>
-                <p className="text-steel md:col-span-5">{service.summary}</p>
-                <span
-                  aria-hidden="true"
-                  className="hidden text-xl text-steel transition-[color,transform] duration-200 group-hover:translate-x-1 group-hover:text-orange-ink md:col-span-1 md:block md:text-right"
-                >
-                  →
+                  <ArrowIcon className="ml-2 size-[1.15em] align-[-0.15em] text-accent transition-transform duration-200 group-hover:translate-x-1" />
                 </span>
               </Link>
             </li>
@@ -262,27 +158,90 @@ function ServiceIndex() {
   );
 }
 
-function Process() {
+function Laboratory() {
+  const showTests = isVisible("inHouseTests");
+  const actions = (
+    <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+      <ButtonLink href="/laboratuvar" variant="outline-light">
+        Laboratuvarı inceleyin
+      </ButtonLink>
+      <TextLink href="/laboratuvar#gonderim-baslik" tone="dark">
+        Numune gönderme rehberi
+      </TextLink>
+    </div>
+  );
+
   return (
-    <section className="border-y border-line bg-paper-2" aria-labelledby="surec-baslik">
-      <div className="shell py-20 md:py-24">
-        <div className="max-w-xl">
-          <Marker>Süreç</Marker>
-          <h2 id="surec-baslik" className="mt-6 text-3xl font-semibold md:text-4xl">
-            Talepten rapora
-          </h2>
+    <section className="bg-ink text-paper" aria-labelledby="lab-baslik">
+      <div
+        className={`shell grid gap-12 py-section lg:grid-cols-12 lg:gap-8 ${showTests ? "lg:py-section-lg" : "lg:items-end"}`}
+      >
+        <div className={showTests ? "lg:col-span-5" : "lg:col-span-7"}>
+          <SectionHeader id="lab-baslik" title="Testleri kendi laboratuvarımızda yapıyoruz" tone="dark">
+            <p>
+              Numune kabulünden rapora kadar süreç bizde kalır. Beklenmedik bir sonuç çıkarsa aynı
+              numuneye dönüp yeniden bakabiliriz.
+            </p>
+            <p className="mt-4">
+              Kendi laboratuvarımızda yapamadığımız testler için anlaşmalı laboratuvarlarla
+              çalışırız. Bunu teklifte açıkça belirtiriz.
+            </p>
+          </SectionHeader>
+          {showTests && <div className="mt-10">{actions}</div>}
         </div>
 
-        <ol className="mt-12 grid gap-10 md:grid-cols-4 md:gap-6">
-          {processSteps.map((step) => (
-            <li key={step.code} className="relative border-l border-ink/20 pl-5 md:border-t md:border-l-0 md:pt-6 md:pl-0">
-              <span
-                aria-hidden="true"
-                className="absolute top-0 -left-[5px] block size-2.5 bg-orange md:-top-[5px] md:left-0"
-              />
-              <p className="label-mono text-steel">Adım {step.code}</p>
-              <h3 className="mt-2 text-xl font-semibold">{step.title}</h3>
-              <p className="mt-3 text-[0.98rem] text-steel">{step.text}</p>
+        {showTests ? (
+          <div className="lg:col-span-6 lg:col-start-7 lg:pt-2">
+            <LabTestTable />
+          </div>
+        ) : (
+          <div className="lg:col-span-5 lg:col-start-8 lg:flex lg:justify-end">{actions}</div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function LabTestTable() {
+  return (
+    <Unverified item="inHouseTests">
+      <table className="w-full text-left">
+        <caption className="pb-4 text-left text-small text-steel-light">Laboratuvarda yapılan testler</caption>
+        <thead className="sr-only">
+          <tr>
+            <th scope="col">Test</th>
+            <th scope="col">Standart</th>
+          </tr>
+        </thead>
+        <tbody className="border-t border-steel-light/50">
+          {inHouseTests.map((test) => (
+            <tr key={test.name} className="border-b border-line-dark">
+              <th scope="row" className="py-4 pr-6 align-top text-body font-semibold text-paper">
+                {test.name}
+              </th>
+              <td className="py-4 text-right align-top font-mono text-small text-paper/85">{test.standards}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Unverified>
+  );
+}
+
+function Process() {
+  return (
+    <section className="bg-paper-2" aria-labelledby="surec-baslik">
+      <div className="shell py-section lg:py-section-lg">
+        <SectionHeader id="surec-baslik" title="Teklif isteğinden rapora" />
+
+        <ol className="mt-10 grid gap-x-16 md:grid-cols-2">
+          {processSteps.map((step, index) => (
+            <li key={step.code} className="flex gap-5 border-t border-ink/15 py-6">
+              <span className="font-display text-3xl leading-none font-semibold text-accent-ink">{index + 1}</span>
+              <div>
+                <h3 className="text-xl font-semibold">{step.title}</h3>
+                <p className="mt-2 text-small text-steel">{step.text}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -292,57 +251,74 @@ function Process() {
 }
 
 function Sectors() {
-  const [lead, ...rest] = sectors;
   return (
-    <section aria-labelledby="sektorler-baslik">
-      <div className="shell py-20 md:py-28">
-        <div className="grid gap-6 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <Marker>Sektörler</Marker>
-            <h2 id="sektorler-baslik" className="mt-6 text-3xl font-semibold md:text-4xl">
-              Malzemenin hata kaldırmadığı yerler
-            </h2>
-          </div>
-        </div>
+    <Unverified item="sectors">
+      <section aria-labelledby="sektorler-baslik">
+        <div className="shell py-section lg:py-section-lg">
+          <SectionHeader id="sektorler-baslik" title="Hizmet verdiğimiz sektörler" />
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <Link href={`/sektorler#${lead.slug}`} className="group lg:col-span-7">
-            <div className="relative aspect-[16/11] overflow-hidden bg-paper-2">
-              <Image
-                src={lead.photo.src}
-                alt={lead.photo.alt}
-                fill
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                className="object-cover transition-transform duration-700 ease-snap group-hover:scale-[1.03]"
-              />
-            </div>
-            <h3 className="mt-5 text-2xl font-semibold">{lead.title}</h3>
-            <p className="mt-2 max-w-md text-steel">{lead.lead}</p>
-          </Link>
-
-          <ul className="divide-y divide-line border-y border-line lg:col-span-5 lg:self-end">
-            {rest.map((sector) => (
-              <li key={sector.slug}>
+          <ul className="mt-10 border-t border-ink">
+            {sectors.map((sector) => (
+              <li key={sector.slug} className="border-b border-line">
                 <Link
                   href={`/sektorler#${sector.slug}`}
-                  className="group grid grid-cols-[6.5rem_1fr] items-center gap-5 py-5"
+                  className="group grid items-center gap-x-8 gap-y-4 py-6 sm:grid-cols-[1fr_9rem] md:grid-cols-[16rem_1fr_11rem]"
                 >
-                  <div className="relative aspect-square overflow-hidden bg-paper-2">
+                  <h3 className="text-h3 font-semibold transition-colors group-hover:text-accent-ink">
+                    {sector.title}
+                  </h3>
+                  <p className="max-w-copy text-small text-steel sm:col-start-1 md:col-start-2">{sector.lead}</p>
+                  <div className="photo-grade relative aspect-[16/9] overflow-hidden sm:aspect-[3/2] bg-paper-2 sm:col-start-2 sm:row-span-2 sm:row-start-1 md:col-start-3 md:row-span-1">
                     <Image
                       src={sector.photo.src}
-                      alt=""
+                      alt={sector.photo.alt}
                       fill
-                      sizes="104px"
-                      className="object-cover grayscale transition-[filter] duration-300 group-hover:grayscale-0"
+                      sizes="(min-width: 768px) 176px, (min-width: 640px) 144px, 100vw"
+                      className="object-cover transition-transform duration-500 ease-snap group-hover:scale-[1.04]"
                     />
                   </div>
-                  <div>
-                    <h3 className="text-lg font-semibold transition-colors group-hover:text-orange-ink">
-                      {sector.title}
-                    </h3>
-                    <p className="mt-1 text-[0.95rem] leading-snug text-steel">{sector.lead}</p>
-                  </div>
                 </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </Unverified>
+  );
+}
+
+/* Yalnızca laboratuvar sayfasında zaten yazan uygulamalar. Akreditasyon ve kalibrasyon
+   bilgisi, belgeleri gelmeden eklenmez. */
+const assuranceItems = [
+  {
+    title: "Bağımsız kontrol.",
+    text: "Ölçümü yapan kişiden farklı bir mühendis sonuçları kontrol eder. Sapma varsa test tekrarlanır.",
+  },
+  {
+    title: "Kayıt altında numune.",
+    text: "Numune geldiğinde fotoğraflanır, numaralandırılır ve talep formuyla eşleştirilir.",
+  },
+  {
+    title: "Standarda göre hazırlık.",
+    text: "Test numunesi standardın tarif ettiği ölçülere göre işlenir. Uygulanan standart raporda yazılır.",
+  },
+  {
+    title: "Numune saklama.",
+    text: "Test edilmiş numuneler rapordan sonra bir süre saklanır. İsterseniz size geri gönderilir.",
+  },
+];
+
+function Assurance() {
+  return (
+    <section className="border-t border-line" aria-labelledby="guven-baslik">
+      <div className="shell py-section">
+        <div className="max-w-[44rem]">
+          <SectionHeader id="guven-baslik" title="Sonuca nasıl güvenebilirsiniz?" />
+          <ul className="mt-8 space-y-4 text-body">
+            {assuranceItems.map((item) => (
+              <li key={item.title}>
+                <strong className="font-semibold">{item.title}</strong>{" "}
+                <span className="text-steel">{item.text}</span>
               </li>
             ))}
           </ul>

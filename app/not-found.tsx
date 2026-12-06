@@ -18,7 +18,7 @@ export default function NotFound() {
       <div className="mt-4 flex flex-wrap gap-3">
         <ButtonLink href="/">Ana sayfa</ButtonLink>
         <ButtonLink href="/teklif-al" variant="outline">
-          Teklif al
+          Teklif iste
         </ButtonLink>
       </div>
     </section>

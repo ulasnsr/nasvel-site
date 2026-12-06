@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#262938",
+  themeColor: "#16191d",
 };
 
 const organizationJsonLd = {

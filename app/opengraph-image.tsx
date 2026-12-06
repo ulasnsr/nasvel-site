@@ -20,9 +20,9 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#262938",
+          background: "#16191d",
           padding: "72px 80px",
-          color: "#f3f1ec",
+          color: "#f6f3ee",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
@@ -30,11 +30,11 @@ export default async function OpengraphImage() {
           <img src={logoSrc} width={320} height={100} alt="" />
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ width: 96, height: 6, background: "#e3840a", marginBottom: 32 }} />
+          <div style={{ width: 96, height: 6, background: "#e8731c", marginBottom: 32 }} />
           <div style={{ fontSize: 60, fontWeight: 700, lineHeight: 1.1, maxWidth: 900 }}>
             Malzemeyi ölçüyoruz. Sonucun ne anlama geldiğini de yazıyoruz.
           </div>
-          <div style={{ marginTop: 28, fontSize: 26, color: "#a9adb8", letterSpacing: 2 }}>
+          <div style={{ marginTop: 28, fontSize: 26, color: "#a9b4b6", letterSpacing: 2 }}>
             {`${site.slogan.toUpperCase()} · NASVEL.COM`}
           </div>
         </div>

@@ -1,3 +1,5 @@
+import { isVisible } from "@/lib/verification";
+
 export const site = {
   name: "Nasvel",
   legalName: "NASVEL Mühendislik, Danışmanlık Hizmetleri ve Tic. Ltd. Şti.",
@@ -5,9 +7,12 @@ export const site = {
   url: "https://www.nasvel.com",
   email: "info@nasvel.com",
   description:
-    "Nasvel; metalik malzemeler için mekanik test, metalografi, hasar analizi, malzeme danışmanlığı ve tedarikçi kalitesi hizmetleri veren bir mühendislik firmasıdır.",
+    "Nasvel, metalik malzemeler için mekanik test, metalografi, hasar analizi, malzeme danışmanlığı ve tedarikçi kalitesi hizmetleri veren bir mühendislik firmasıdır.",
   quoteResponse: "iki iş günü içinde",
 } as const;
+
+/** Doğrulanana kadar canlı sitede teklif süresi vaadi verilmez. */
+export const quoteResponsePhrase = isVisible("quoteResponse") ? `${site.quoteResponse} ` : "";
 
 /**
  * Şirket kuruluşu tamamlandığında doldurulacak bilgiler.
@@ -26,7 +31,7 @@ type LegalField =
 export const legal: Record<LegalField, string> = {
   phone: "",
   address: "",
-  city: "",
+  city: "İzmir",
   mersisNo: "",
   tradeRegistryNo: "",
   taxOffice: "",
