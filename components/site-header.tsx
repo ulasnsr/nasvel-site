@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { mainNav, site } from "@/lib/site";
+import { mainNav } from "@/lib/site";
 import { ArrowIcon } from "@/components/ui";
 
 function isActive(pathname: string, href: string) {
@@ -64,12 +64,6 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href={`mailto:${site.email}`}
-            className="mr-3 hidden font-display text-[0.875rem] font-medium text-paper transition-colors hover:text-accent xl:inline"
-          >
-            {site.email}
-          </a>
           <Link
             href="/teklif-al"
             className="hidden items-center nav-caps gap-2 bg-accent px-5 py-3.5 text-ink transition-[background-color,color,transform] duration-150 hover:bg-paper active:translate-y-px sm:inline-flex"

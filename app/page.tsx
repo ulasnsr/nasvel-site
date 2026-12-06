@@ -6,11 +6,14 @@ import { Unverified } from "@/components/pending";
 import HeroLattice from "@/components/hero-lattice";
 import { ArrowIcon, ButtonLink, QuoteBand, SectionHeader, TextLink } from "@/components/ui";
 
+/* Kurucu bölümü düzenlenene kadar gizli. Göstermek için true yapın. */
+const SHOW_FOUNDER = false;
+
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <Founder />
+      {SHOW_FOUNDER && <Founder />}
       <Questions />
       <Laboratory />
       <Process />
@@ -38,11 +41,11 @@ function Hero() {
       <div className="shell flex flex-col pt-10 lg:min-h-[calc(100svh-4.5rem-6rem)] lg:pt-14">
         <div className="max-w-[46rem] pt-52 pb-16 pl-5 sm:pt-56 lg:my-auto lg:py-20 lg:pl-10">
           <h1 id="giris-baslik" className="text-hero">
-            Metal malzeme testi ve hasar analizi
+            Malzemeyi ölçüyoruz. Sonucun ne anlama geldiğini de yazıyoruz.
           </h1>
           <p className="lead mt-7 max-w-xl text-paper/80">
-            İzmir&apos;de mekanik test, metalografi ve hasar analizi yapıyoruz. Parçayı ve sorunu
-            anlatın, hangi testlerin gerektiğini birlikte belirleyelim.
+            Metalik malzemeler için mekanik test, metalografi, hasar analizi ve malzeme
+            danışmanlığı. Parçayı ve sorunu anlatın, test planı ve fiyatla dönelim.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <ButtonLink href="/teklif-al">Teklif iste</ButtonLink>
@@ -291,19 +294,19 @@ function Sectors() {
    bilgisi, belgeleri gelmeden eklenmez. */
 const assuranceItems = [
   {
-    title: "Bağımsız kontrol.",
+    title: "Bağımsız kontrol",
     text: "Ölçümü yapan kişiden farklı bir mühendis sonuçları kontrol eder. Sapma varsa test tekrarlanır.",
   },
   {
-    title: "Kayıt altında numune.",
+    title: "Kayıt altında numune",
     text: "Numune geldiğinde fotoğraflanır, numaralandırılır ve talep formuyla eşleştirilir.",
   },
   {
-    title: "Standarda göre hazırlık.",
+    title: "Standarda göre hazırlık",
     text: "Test numunesi standardın tarif ettiği ölçülere göre işlenir. Uygulanan standart raporda yazılır.",
   },
   {
-    title: "Numune saklama.",
+    title: "Numune saklama",
     text: "Test edilmiş numuneler rapordan sonra bir süre saklanır. İsterseniz size geri gönderilir.",
   },
 ];
@@ -311,18 +314,20 @@ const assuranceItems = [
 function Assurance() {
   return (
     <section className="border-t border-line" aria-labelledby="guven-baslik">
-      <div className="shell py-section">
-        <div className="max-w-[44rem]">
-          <SectionHeader id="guven-baslik" title="Sonuca nasıl güvenebilirsiniz?" />
-          <ul className="mt-8 space-y-4 text-body">
-            {assuranceItems.map((item) => (
-              <li key={item.title}>
-                <strong className="font-semibold">{item.title}</strong>{" "}
-                <span className="text-steel">{item.text}</span>
-              </li>
-            ))}
-          </ul>
+      <div className="shell grid gap-10 py-section lg:grid-cols-12 lg:gap-8 lg:py-section-lg">
+        <div className="lg:col-span-4">
+          <SectionHeader id="guven-baslik" title="Sonuca nasıl güvenebilirsiniz?">
+            <p>Her numunede aynı adımları izliyoruz. Hangi standardın uygulandığı raporda yazılı.</p>
+          </SectionHeader>
         </div>
+        <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:col-span-8">
+          {assuranceItems.map((item) => (
+            <li key={item.title} className="bg-paper p-6 md:p-8">
+              <h3 className="text-xl font-semibold">{item.title}</h3>
+              <p className="mt-2 text-small text-steel">{item.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -26,7 +26,7 @@ export default function QuotePage() {
       <aside className="lg:col-span-4">
         <div className="lg:sticky lg:top-36">
           <Marker>Teklif iste</Marker>
-          <h1 className="mt-6 text-4xl font-semibold md:text-5xl">Parçanızı anlatın.</h1>
+          <h1 className="mt-6 text-display font-semibold">Parçanızı anlatın.</h1>
           <p className="mt-5 text-lg text-steel">
             Formu doldurmanız yaklaşık üç dakika sürer. Talebinizi aldıktan sonra{" "}
             {quoteResponsePhrase}hangi testlerin gerektiğini, süreyi ve fiyatı

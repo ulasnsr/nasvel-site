@@ -60,7 +60,7 @@ export default function AboutPage() {
         </div>
         <div className="lg:col-span-6 lg:col-start-7 lg:pt-12">
           <Marker>Neden varız</Marker>
-          <h2 id="neden-baslik" className="mt-6 text-3xl font-semibold md:text-4xl">
+          <h2 id="neden-baslik" className="mt-6 text-h2 font-semibold">
             Test sonucu tek başına bir karar değildir.
           </h2>
           <div className="mt-6 space-y-4 text-lg leading-relaxed">
@@ -83,7 +83,7 @@ export default function AboutPage() {
         <div className="shell grid gap-12 py-20 md:py-24 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Marker>Çalışma biçimi</Marker>
-            <h2 id="ilke-baslik" className="mt-6 text-3xl font-semibold md:text-4xl">
+            <h2 id="ilke-baslik" className="mt-6 text-h2 font-semibold">
               Dört şeye dikkat ediyoruz
             </h2>
           </div>

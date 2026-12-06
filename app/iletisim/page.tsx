@@ -23,7 +23,7 @@ export default function ContactPage() {
     <div className="shell grid gap-14 pt-12 pb-24 md:pt-16 lg:grid-cols-12 lg:gap-8">
       <div className="lg:col-span-5">
         <Marker>İletişim</Marker>
-        <h1 className="mt-6 text-4xl font-semibold md:text-5xl">Bize yazın.</h1>
+        <h1 className="mt-6 text-display font-semibold">Bize yazın.</h1>
         <p className="mt-5 max-w-md text-lg text-steel">
           Genel bir sorunuz, iş birliği öneriniz ya da raporla ilgili bir sorunuz varsa
           bu formu kullanın. E-postaları mesai saatleri içinde yanıtlıyoruz.

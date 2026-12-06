@@ -54,7 +54,7 @@ export default function ServicesPage() {
               className="scroll-mt-36"
             >
               <p className="label-caps text-accent-ink">{service.code}</p>
-              <h2 id={`${service.slug}-baslik`} className="mt-3 text-3xl font-semibold md:text-[2.4rem]">
+              <h2 id={`${service.slug}-baslik`} className="mt-3 text-h2 font-semibold">
                 {service.title}
               </h2>
 

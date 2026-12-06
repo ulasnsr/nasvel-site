@@ -76,7 +76,7 @@ export default function QuoteForm() {
         className="border-t-4 border-accent bg-white p-8 outline-none md:p-10"
       >
         <p className="label-caps text-steel">Talebiniz alındı</p>
-        <h2 className="mt-3 text-3xl font-semibold">Teşekkürler, talebiniz bize ulaştı.</h2>
+        <h2 className="mt-3 text-h2 font-semibold">Teşekkürler, talebiniz bize ulaştı.</h2>
         <p className="mt-4 max-w-lg text-steel">
           Referans numaranız{" "}
           <strong className="font-mono text-ink">{result.reference}</strong>. Talebinizi
