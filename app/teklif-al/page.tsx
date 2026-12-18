@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
 import QuoteForm from "@/components/quote-form";
 import { Marker } from "@/components/ui";
-import { quoteResponsePhrase, site } from "@/lib/site";
+import { quoteResponsePhrase, site, openGraphBase } from "@/lib/site";
 
 const description =
-  "Malzeme testi, hasar analizi veya malzeme danışmanlığı için teklif isteyin. Parçayı ve ihtiyacınızı anlatın, test planı ve fiyatla dönelim.";
+  "Malzeme tasarımı, süreç optimizasyonu, dijital ikiz veya yazılım için teklif isteyin. Hedefinizi anlatın, hesap ve doğrulama planıyla dönelim.";
 
 export const metadata: Metadata = {
   title: "Teklif iste",
   description,
   alternates: { canonical: "/teklif-al" },
-  openGraph: { title: "Teklif iste · Nasvel", description, url: "/teklif-al" },
+  openGraph: { ...openGraphBase, title: "Teklif iste · Nasvel", description, url: "/teklif-al" },
 };
 
 const helpful = [
-  "Parçanın teknik resmi ya da fotoğrafı",
-  "Malzeme sertifikası (varsa)",
-  "Parçanın nerede ve hangi koşulda çalıştığı",
-  "Hasar varsa: ne zaman, kaç saat/çevrim sonra",
+  "Malzemenin bileşimi ya da sertifikası",
+  "Teknik resim ya da parça fotoğrafı",
+  "Proses parametreleri (ısıl işlem, kaynak, döküm)",
+  "Elinizdeki ölçüm verisi ya da hesap dosyaları",
 ];
 
 export default function QuotePage() {
@@ -25,16 +25,16 @@ export default function QuotePage() {
     <div className="shell grid gap-14 pt-12 pb-24 md:pt-16 lg:grid-cols-12 lg:gap-8">
       <aside className="lg:col-span-4">
         <div className="lg:sticky lg:top-36">
-          <Marker>Teklif iste</Marker>
-          <h1 className="mt-6 text-display font-semibold">Parçanızı anlatın.</h1>
+          <Marker no="01" />
+          <h1 className="mt-6 text-display">Hedefinizi anlatın.</h1>
           <p className="mt-5 text-lg text-steel">
             Formu doldurmanız yaklaşık üç dakika sürer. Talebinizi aldıktan sonra{" "}
-            {quoteResponsePhrase}hangi testlerin gerektiğini, süreyi ve fiyatı
+            {quoteResponsePhrase}hangi hesapların ve ölçümlerin gerektiğini, süreyi ve fiyatı
             yazılı olarak iletiriz.
           </p>
 
-          <div className="mt-10 border-t border-line pt-6">
-            <h2 className="label-caps text-steel">Teklifi hızlandıran bilgiler</h2>
+          <div className="mt-10 border-t border-ink pt-4">
+            <h2 className="kicker text-steel">Teklifi hızlandıran bilgiler</h2>
             <ul className="mt-4 space-y-2.5">
               {helpful.map((item) => (
                 <li key={item} className="flex gap-3 text-[0.98rem]">
@@ -45,7 +45,7 @@ export default function QuotePage() {
             </ul>
           </div>
 
-          <p className="mt-10 border-t border-line pt-6 text-[0.95rem] text-steel">
+          <p className="mt-10 border-t border-ink pt-4 text-[0.95rem] text-steel">
             Formu kullanmak istemiyorsanız doğrudan{" "}
             <a href={`mailto:${site.email}`} className="link-underline font-medium text-ink">
               {site.email}

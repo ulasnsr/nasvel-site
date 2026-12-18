@@ -22,9 +22,9 @@ function formatSize(bytes: number) {
 
 function Legend({ step, children }: { step: string; children: string }) {
   return (
-    <legend className="mb-6 flex w-full items-center gap-3 border-b border-line pb-3">
-      <span className="label-caps text-accent-ink">{step}</span>
-      <span className="font-display text-xl font-semibold [font-stretch:92%]">{children}</span>
+    <legend className="mb-6 flex w-full items-center gap-3 border-b border-ink pb-3">
+      <span className="kicker text-accent-ink">{step}</span>
+      <span className="font-display text-xl font-semibold">{children}</span>
     </legend>
   );
 }
@@ -32,6 +32,7 @@ function Legend({ step, children }: { step: string; children: string }) {
 export default function QuoteForm() {
   const [files, setFiles] = useState<File[]>([]);
   const [dragging, setDragging] = useState(false);
+  const [dirty, setDirty] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
@@ -42,12 +43,24 @@ export default function QuoteForm() {
       formData.delete("attachments");
       files.forEach((file) => formData.append("attachments", file));
     },
-    onSuccess: () => setFiles([]),
+    onSuccess: () => {
+      setFiles([]);
+      setDirty(false);
+    },
   });
 
   useEffect(() => {
     if (result.status === "success") successRef.current?.focus();
   }, [result.status]);
+
+  // Yarım kalmış talep: sekme kapatılırken ya da sayfadan çıkılırken tarayıcı uyarır
+  const unsaved = (dirty || files.length > 0) && result.status !== "success";
+  useEffect(() => {
+    if (!unsaved) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [unsaved]);
 
   function addFiles(list: FileList | null) {
     if (!list) return;
@@ -75,12 +88,12 @@ export default function QuoteForm() {
         role="status"
         className="border-t-4 border-accent bg-white p-8 outline-none md:p-10"
       >
-        <p className="label-caps text-steel">Talebiniz alındı</p>
+        <p className="kicker text-steel">Talebiniz alındı</p>
         <h2 className="mt-3 text-h2 font-semibold">Teşekkürler, talebiniz bize ulaştı.</h2>
         <p className="mt-4 max-w-lg text-steel">
           Referans numaranız{" "}
           <strong className="font-mono text-ink">{result.reference}</strong>. Talebinizi
-          inceleyip {quoteResponsePhrase}test planı ve fiyatla size e-posta ile dönüyoruz.
+          inceleyip {quoteResponsePhrase}hesap ve doğrulama planı ve fiyatla size e-posta ile dönüyoruz.
           Numune gönderirken paketin üzerine bu numarayı yazmanız yeterli.
         </p>
         <button
@@ -101,6 +114,7 @@ export default function QuoteForm() {
       noValidate
       onSubmit={onSubmit}
       {...fieldEvents}
+      onInput={() => setDirty(true)}
       aria-describedby="teklif-form-durum"
       className="relative space-y-14"
     >
@@ -135,6 +149,7 @@ export default function QuoteForm() {
             required
             autoComplete="email"
             inputMode="email"
+            spellCheck={false}
             error={errors.email}
             wrapperClassName="sm:col-span-2"
           />
@@ -144,21 +159,24 @@ export default function QuoteForm() {
       <fieldset>
         <Legend step="2/3">İş tanımı</Legend>
 
-        <fieldset
-          aria-describedby={errors.services ? "alan-services-hata" : undefined}
-          aria-invalid={errors.services ? true : undefined}
-        >
+        <fieldset aria-describedby={errors.services ? "alan-services-hata" : undefined}>
           <legend className="mb-3 text-[0.95rem] font-medium">
             Hangi konuda destek istiyorsunuz?
             <span className="text-accent-ink" aria-hidden="true"> *</span>
           </legend>
           <div className="flex flex-wrap gap-2">
-            {quoteServiceOptions.map((option) => (
+            {quoteServiceOptions.map((option, index) => (
               <label
                 key={option.value}
                 className="cursor-pointer border border-line bg-white px-4 py-2.5 text-[0.95rem] transition-colors select-none hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
               >
-                <input type="checkbox" name="services" value={option.value} className="sr-only" />
+                <input
+                  type="checkbox"
+                  name="services"
+                  value={option.value}
+                  aria-invalid={index === 0 && errors.services ? true : undefined}
+                  className="sr-only"
+                />
                 {option.label}
               </label>
             ))}
@@ -174,7 +192,7 @@ export default function QuoteForm() {
           <InputField
             name="material"
             label="Malzeme / alaşım"
-            placeholder="ör. 42CrMo4, AISI 316L, Al 7075-T6"
+            placeholder="ör. 42CrMo4, AISI 316L, Al 7075-T6…"
             error={errors.material}
             wrapperClassName="sm:col-span-4"
           />
@@ -190,16 +208,16 @@ export default function QuoteForm() {
           <InputField
             name="standard"
             label="Standart veya şartname"
-            placeholder="ör. TS EN ISO 6892-1, müşteri şartnamesi"
+            placeholder="ör. TS EN ISO 6892-1, müşteri şartnamesi…"
             hint="Bilmiyorsanız boş bırakın, birlikte belirleriz."
             error={errors.standard}
             wrapperClassName="sm:col-span-6"
           />
           <TextareaField
             name="description"
-            label="Parça ve ihtiyacınız"
+            label="Malzeme, süreç ve hedefiniz"
             required
-            placeholder="Parça nedir, nerede kullanılıyor, ne oldu, sonuçta neyi öğrenmek istiyorsunuz?"
+            placeholder="Hangi malzeme ya da süreç, bugün nasıl yapılıyor, neyi iyileştirmek ya da öğrenmek istiyorsunuz…"
             error={errors.description}
             wrapperClassName="sm:col-span-6"
           />
@@ -208,7 +226,7 @@ export default function QuoteForm() {
         <fieldset className="mt-8">
           <legend className="mb-3 flex items-baseline gap-3 text-[0.95rem] font-medium">
             Ne zaman sonuçlanması gerekiyor?
-            <span className="label-caps text-[0.68rem] text-steel">İsteğe bağlı</span>
+            <span className="font-mono text-[0.72rem] text-steel">isteğe bağlı</span>
           </legend>
           <div className="flex flex-wrap gap-2">
             {quoteTimelineOptions.map((option) => (
@@ -243,7 +261,7 @@ export default function QuoteForm() {
             Dosyaları sürükleyin ya da <span className="text-accent-ink underline underline-offset-4">bilgisayarınızdan seçin</span>
           </span>
           <span className="text-sm text-steel">
-            Teknik resim, sertifika, fotoğraf · PDF, JPG, PNG, DWG, DXF, STEP, XLSX · en fazla{" "}
+            Teknik resim, sertifika, ölçüm verisi · PDF, JPG, PNG, DWG, DXF, STEP, XLSX · en fazla{" "}
             {ATTACHMENT_MAX_FILES} dosya, toplam {ATTACHMENT_MAX_BYTES / (1024 * 1024)} MB
           </span>
           <input

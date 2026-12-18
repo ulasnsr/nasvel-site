@@ -35,7 +35,7 @@ function renderHtml({ subject, rows, body }: Mail) {
 
   return `<!doctype html>
 <html lang="tr"><body style="margin:0;padding:24px;background:#f6f3ee;font-family:Arial,Helvetica,sans-serif;font-size:14px">
-  <div style="max-width:640px;margin:0 auto;background:#ffffff;border-top:4px solid #e8731c;padding:24px">
+  <div style="max-width:640px;margin:0 auto;background:#ffffff;border-top:4px solid #ff8a3d;padding:24px">
     <h2 style="margin:0 0 16px;font-size:18px;color:#16191d">${escapeHtml(subject)}</h2>
     <table style="border-collapse:collapse;width:100%">${tableRows}</table>
     ${bodyBlock}

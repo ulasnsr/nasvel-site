@@ -4,7 +4,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // AVIF grenli fotoğraflarda dokuyu siliyor, WebP ayrıntıyı koruyor
+    formats: ["image/webp"],
     qualities: [90],
   },
   experimental: {

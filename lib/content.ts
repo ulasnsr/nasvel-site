@@ -1,107 +1,113 @@
 export type Service = {
   slug: string;
-  code: string;
   title: string;
   summary: string;
   body: string[];
   scope: string[];
   output: string;
-  photo: { src: string; alt: string };
+  /** Ana sayfadaki hizmet şeridinde gösterilir. Geri plandaki hizmetler false. */
+  featured: boolean;
+  photo?: { src: string; alt: string };
 };
+
+/** Kullanılan yazılımlar. Yalnızca gerçekten kullanılanlar yazılır. */
+export const software = ["Thermo-Calc", "ANSYS", "Python"] as const;
 
 export const services: Service[] = [
   {
-    slug: "malzeme-testleri",
-    code: "01",
-    title: "Mekanik test, metalografi ve hasar analizi",
+    slug: "malzeme-tasarimi",
+    title: "Yeni malzeme keşfi ve tasarımı",
     summary:
-      "Çekme, sertlik, darbe, mikroyapı ve kırık yüzey incelemesi. Numune kendi laboratuvarımızda test edilir. Sonuç standart referanslı, yorumlu raporla döner.",
+      "Hedef özelliklere uyan alaşım bileşimini deneme üretimine girmeden hesaplıyoruz. Seçilen bileşimleri laboratuvarımızda doğruluyoruz.",
     body: [
-      "Bir malzemenin kâğıt üzerinde ne olduğu ile gerçekte ne olduğu her zaman örtüşmez. Sertifikadaki değerleri doğrulamak, partiler arasındaki farkı görmek ya da sahada kırılan bir parçanın nedenini bulmak için ölçmek gerekir.",
-      "Testlerin büyük bölümünü kendi laboratuvarımızda yapıyoruz. Numune hazırlığından rapora kadar süreç tek elde kalıyor. Bir sonuç beklenmedik çıktığında aynı numuneye geri dönüp bakabiliyoruz.",
+      "Yeni bir alaşım geliştirmek çoğu zaman onlarca deneme eriyiği demektir. Her eriyik malzeme, zaman ve fırın süresi harcar.",
+      "Thermo-Calc ile faz dengelerini ve dönüşüm sıcaklıklarını hesaplıyor, Python ile çok sayıda bileşimi tarayıp hedefe en yakın olanları seçiyoruz. Seçilen bileşimleri laboratuvarımızda üretilen numunelerle doğruluyoruz.",
     ],
     scope: [
-      "Çekme, sertlik ve darbe testleri",
-      "Metalografik inceleme, mikroyapı ve tane boyutu",
-      "Kırık yüzey ve hasar analizi",
-      "Malzeme doğrulama (sertifika ile karşılaştırma)",
-      "Kaplama ve ısıl işlem derinliği ölçümleri",
+      "Faz diyagramı ve faz oranı hesapları",
+      "Bileşim taraması ve sıralama",
+      "Isıl işlem penceresinin belirlenmesi",
+      "Mevcut alaşımda bileşim optimizasyonu",
     ],
-    output:
-      "Numune kimliği, uygulanan standart ve yılı, ölçüm değerleri, fotoğraflar ve sonucun parçanız için ne anlama geldiğini açıklayan mühendislik yorumu.",
+    output: "Önerilen bileşimler, gerekçeli hesap raporu ve laboratuvardaki doğrulama ölçümleri.",
+    featured: true,
     photo: {
-      src: "/images/photos/service-testing-lab.jpg",
-      alt: "Üniversal çekme test cihazlarının bulunduğu malzeme test laboratuvarı",
+      src: "/images/photos/alloy-melt-crucible.jpg",
+      alt: "Fırında kızaran potada eriyen alaşım parçaları",
     },
   },
   {
-    slug: "malzeme-danismanligi",
-    code: "02",
-    title: "Malzeme seçimi ve danışmanlık",
+    slug: "karakterizasyon-dijital-ikiz",
+    title: "Malzeme karakterizasyonu ve dijital ikizler",
     summary:
-      "Yeni bir parça için malzeme ve ısıl işlem seçimi ya da mevcut malzemenin yeniden değerlendirilmesi. Maliyet, dayanım ve üretilebilirlik birlikte ele alınır.",
+      "Malzemeyi laboratuvarda ölçüyor, ölçümden malzemenin ya da parçanın sayısal modelini kuruyoruz.",
     body: [
-      "Malzeme seçimi çoğu zaman alışkanlıkla yapılır: önceki projede ne kullanıldıysa o. Bu bazen gereğinden pahalı, bazen de sahada yetersiz bir çözüme yol açar.",
-      "Parçanın çalışma koşullarını, üretim yöntemini ve bütçenizi birlikte ele alıyoruz. Gerekirse alternatif malzemeleri test ederek karşılaştırıyoruz. Öneriyi varsayıma değil ölçüme dayandırıyoruz.",
+      "Bir dijital ikiz, malzemenizin ölçülmüş davranışını taşıyan bir modeldir. Model ne kadar iyi olursa yeni bir senaryoyu denemek o kadar ucuzlar.",
+      "Çekme, sertlik ve mikroyapı ölçümleriyle malzeme modelini kalibre ediyor, bu modeli ANSYS’te parçanın davranışını tahmin etmek için kullanıyoruz. Modelin tahminini yeniden ölçümle karşılaştırıyoruz.",
     ],
     scope: [
-      "Uygulamaya göre malzeme ve ısıl işlem seçimi",
-      "Mevcut malzemenin yeniden değerlendirilmesi",
-      "Maliyet ve performans karşılaştırması",
-      "Korozyon, aşınma ve yorulma açısından uygunluk",
+      "Mekanik ve metalografik karakterizasyon",
+      "Malzeme modeli kalibrasyonu",
+      "Parça ölçeğinde simülasyon",
+      "Ölçüm ve model karşılaştırması",
     ],
-    output:
-      "Gerekçeli malzeme önerisi, alternatiflerin karşılaştırma tablosu ve gerekiyorsa doğrulama testi planı.",
+    output: "Ölçüm raporu, kalibre edilmiş malzeme modeli ve modelin ölçümle karşılaştırması.",
+    featured: true,
     photo: {
-      src: "/images/photos/service-steel-stock.jpg",
-      alt: "Depo raflarında farklı kesitlerde çelik çubuk ve profiller",
+      src: "/images/photos/cnc-milling-coolant.jpg",
+      alt: "Kesme sıvısı altında metal parçayı işleyen CNC freze takımı",
     },
   },
   {
-    slug: "ar-ge",
-    code: "03",
-    title: "Ar-Ge ve karakterizasyon",
+    slug: "surec-optimizasyonu",
+    title: "Üretim süreci optimizasyonu",
     summary:
-      "Yeni bir ürün, malzeme ya da üretim yöntemi geliştirirken deney tasarımı, karakterizasyon ve teknik problem çözme.",
+      "Isıl işlem, kaynak ve diğer proses parametrelerini hesapla daraltıyor, deneme sayısını azaltıyoruz.",
     body: [
-      "Geliştirme aşamasında en pahalı şey belirsizliktir. Hangi parametrenin sonucu ne kadar etkilediğini bilmeden yapılan her deneme, zaman ve malzeme kaybı demektir.",
-      "Deney planını sizinle birlikte kuruyor, numuneleri laboratuvarımızda karakterize ediyor ve sonuçları bir sonraki adıma karar verebileceğiniz şekilde raporluyoruz. Üniversite–sanayi ortak projelerinde sanayi tarafının teknik ortağı olarak da yer alabiliriz.",
+      "Bir proses parametresini değiştirmek üretimde risktir. Yanlış bir deneme hurda parça ve kaybolan hat süresi demektir.",
+      "Soğuma hızını, sıcaklığı ya da süreyi önce hesapta değiştiriyor, mikroyapı ve özellik üzerindeki etkisini görüyoruz. Sahaya yalnızca en iyi seçenek gider ve sonucu laboratuvarda ölçerek doğrularız.",
     ],
     scope: [
-      "Deney tasarımı ve numune planlaması",
-      "Prototip ve deneme üretimlerinin karakterizasyonu",
-      "Proses parametrelerinin malzemeye etkisinin incelenmesi",
-      "Üniversite–sanayi ortak projeleri",
+      "Isıl işlem parametre optimizasyonu",
+      "Kaynak süreci ve ısıdan etkilenen bölge",
+      "Proses kaynaklı hataların nedeni",
+      "Deneme planı tasarımı",
     ],
-    output:
-      "Deney planı, ara ve nihai karakterizasyon raporları, bir sonraki iterasyon için somut öneriler.",
+    output: "Önerilen parametre aralığı, hesap ve ölçüm karşılaştırması ve deneme planı.",
+    featured: true,
     photo: {
-      src: "/images/photos/service-lathe-closeup.jpg",
-      alt: "CNC torna tezgâhında işlenen metal milin yakın çekimi",
+      src: "/images/photos/heat-treatment-rods.jpg",
+      alt: "Isıl işlem fırınında kızaran metal çubuklar",
     },
   },
   {
-    slug: "tedarikci-kalitesi",
-    code: "04",
-    title: "Tedarikçi kalitesi ve malzeme kabul",
+    slug: "yazilim-danismanlik",
+    title: "Yazılım geliştirme ve danışmanlık",
     summary:
-      "Gelen malzemenin kabul testi, sertifika (EN 10204 3.1) incelemesi ve uygunsuz partilerin teknik değerlendirmesi.",
+      "Malzeme ve proses hesaplarınızı Python ile otomatikleştiriyor, ekibinize yöntem desteği veriyoruz.",
     body: [
-      "Hatalı bir parti çoğu zaman üretim hattında, hatta müşteride fark edilir. O noktada maliyet çoktan oluşmuştur.",
-      "Malzeme kabul kriterlerinizi birlikte tanımlıyor, şüpheli partileri test ediyor ve tedarikçinizle yapacağınız görüşmede kullanabileceğiniz teknik veriyi hazırlıyoruz.",
+      "Pek çok firmada malzeme hesapları dağınık Excel dosyalarında yaşar. Dosyayı hazırlayan kişi ayrılınca hesabın nasıl yapıldığı da kaybolur.",
+      "Bu hesapları tekrar kullanılabilir, test edilmiş Python araçlarına çeviriyoruz. Ölçüm verinizi düzenliyor, raporlamayı otomatikleştiriyor ve ekibinizin araçları kendi başına kullanabilmesini sağlıyoruz.",
     ],
     scope: [
-      "Malzeme kabul prosedürlerinin hazırlanması",
-      "Sertifika ve teknik doküman incelemesi",
-      "Uygunsuz partilerin test edilmesi ve değerlendirilmesi",
-      "Tedarikçi denetimlerine teknik destek",
+      "Hesap ve veri işleme araçları",
+      "Ölçüm verisi düzenleme ve analiz",
+      "Rapor otomasyonu",
+      "Yöntem danışmanlığı",
     ],
-    output:
-      "Kabul kriterleri, parti bazlı test raporları ve uygunsuzluk durumunda tedarikçiye iletilecek teknik değerlendirme.",
-    photo: {
-      src: "/images/photos/service-caliper-inspection.jpg",
-      alt: "Dijital kumpasla bir parçanın ölçülmesi",
-    },
+    output: "Kaynak kodu, kullanım belgesi ve ekibinize kısa bir eğitim.",
+    featured: true,
+  },
+  {
+    slug: "cok-olcekli-modelleme",
+    title: "Çok ölçekli modelleme ve simülasyon",
+    summary: "Mikroyapıdan parçaya, farklı ölçeklerdeki modelleri birbirine bağlıyoruz.",
+    body: [
+      "Bazı sorunlar tek bir ölçekte açıklanamaz. Bu durumlarda mikroyapı ölçeğindeki hesapları parça ölçeğindeki simülasyonlara bağlıyoruz.",
+    ],
+    scope: [],
+    output: "",
+    featured: false,
   },
 ];
 
@@ -111,7 +117,7 @@ export type LabTest = {
   detail: string;
 };
 
-/** Kendi laboratuvarımızda yapılan testler. Cihaz parkuruna göre güncellenmelidir. */
+/** Doğrulama için kendi laboratuvarımızda yapılan ölçümler. Cihaz parkuruna göre güncellenmelidir. */
 export const inHouseTests: LabTest[] = [
   {
     name: "Çekme testi",
@@ -120,7 +126,7 @@ export const inHouseTests: LabTest[] = [
   },
   {
     name: "Sertlik — Vickers",
-    standards: "TS EN ISO 6507-1 · ASTM E384",
+    standards: "TS EN ISO 6507-1 · ASTM E92 · ASTM E384",
     detail: "Makro ve mikro sertlik, sertlik profili",
   },
   {
@@ -145,7 +151,7 @@ export const inHouseTests: LabTest[] = [
   },
   {
     name: "Sertleşme derinliği",
-    standards: "TS EN ISO 2639 · ISO 18203",
+    standards: "TS EN ISO 18203",
     detail: "Sementasyon, indüksiyon ve nitrürleme derinliği",
   },
   {
@@ -177,61 +183,61 @@ export const sectors: Sector[] = [
   {
     slug: "endustriyel-uretim",
     title: "Endüstriyel üretim",
-    lead: "Gelen malzeme kontrolü, ısıl işlem sonrası sertlik, kaynaklı birleştirmeler ve üretimde çıkan çatlaklar.",
-    body: "Otomotiv yan sanayi, makine imalatı, enerji ekipmanları ve döküm–dövme tesisleri hizmet verdiğimiz başlıca alanlar. Buradaki sorular genelde nettir: bu parti neden farklı davranıyor, bu parça neden erken kırıldı?",
+    lead: "Isıl işlem ve kaynak parametrelerinin hesapla belirlenmesi, deneme üretiminin azaltılması.",
+    body: "Otomotiv yan sanayi, makine imalatı, enerji ekipmanları ve döküm–dövme tesisleri hizmet verdiğimiz başlıca alanlar. Buradaki sorular genelde nettir: bu süreci daha kısa, daha ucuz ya da daha güvenilir yapabilir miyiz?",
     topics: [
-      "Gelen malzeme kontrolü",
-      "Isıl işlem ve yüzey sertleştirme doğrulaması",
-      "Üretim hatası ve servis hasarı ayrımı",
+      "Isıl işlem parametrelerinin optimizasyonu",
+      "Kaynak sürecinin ve ısıdan etkilenen bölgenin hesabı",
+      "Proses hesaplarının yazılıma dökülmesi",
     ],
     photo: {
-      src: "/images/photos/steel-mill-ladle.jpg",
-      alt: "Çelikhanede vinçle taşınan sıvı metal potası",
+      src: "/images/photos/molten-steel-pour.jpg",
+      alt: "Ergitme ocağından potaya dökülen sıvı metal",
     },
   },
   {
     slug: "sivil-havacilik",
     title: "Sivil havacılık",
-    lead: "Alüminyum, titanyum ve yüksek dayanımlı çelik parçalarda malzeme doğrulama ve hasar incelemesi.",
-    body: "Havacılıkta izlenebilirlik ve tekrarlanabilirlik pazarlık konusu değildir. Her ölçümün hangi numunede, hangi standarda göre yapıldığı raporda açıkça yazılır.",
+    lead: "Alüminyum, titanyum ve yüksek dayanımlı çeliklerde mikroyapı hesabı ve ölçümle doğrulama.",
+    body: "Havacılıkta izlenebilirlik ve tekrarlanabilirlik pazarlık konusu değildir. Her hesabın hangi varsayımla yapıldığı ve hangi ölçümle doğrulandığı raporda açıkça yazılır.",
     topics: [
-      "Al ve Ti alaşımlarında mikroyapı kontrolü",
-      "Isıl işlem doğrulaması",
-      "Bakım sırasında bulunan hasarların incelenmesi",
+      "Al ve Ti alaşımlarında faz ve mikroyapı hesapları",
+      "Isıl işlem penceresinin belirlenmesi",
+      "Malzeme modeli kalibrasyonu ve doğrulama",
     ],
     photo: {
-      src: "/images/photos/jet-engine-closeup.jpg",
-      alt: "Jet motoru türbininin siyah beyaz yakın çekimi",
+      src: "/images/photos/jet-engine-sunset.jpg",
+      alt: "Gün batımında bulutların üzerinde uçan yolcu uçağının motoru",
     },
   },
   {
     slug: "savunma-sanayi",
     title: "Savunma sanayi",
-    lead: "Şartnamede istenen testler, kaynak değerlendirmesi ve her numune için izlenebilir kayıt.",
-    body: "Zırh çeliklerinden kaynaklı gövde yapılarına kadar savunma projelerinde her malzemenin şartnameye uygunluğu belgelenmelidir. Kara araçları, silah sistemleri ve alt sistem tedarikçileri için malzeme kabul testleri, kaynak değerlendirmesi ve hasar analizi yapıyoruz.",
+    lead: "Zırh ve yüksek dayanımlı çeliklerde malzeme tasarımı, kaynak hesabı ve izlenebilir doğrulama.",
+    body: "Zırh çeliklerinden kaynaklı gövde yapılarına kadar savunma projelerinde her malzemenin şartnameye uygunluğu belgelenmelidir. Malzeme ve süreç seçeneklerini hesapla daraltıyor, sonucu ölçümle belgeliyoruz.",
     topics: [
-      "Zırh ve yüksek dayanımlı çeliklerde mekanik testler",
-      "Kaynaklı gövde yapılarının değerlendirilmesi",
-      "Prototip ve ilk numune parçaların karakterizasyonu",
+      "Yüksek dayanımlı çeliklerde bileşim ve ısıl işlem hesabı",
+      "Kaynaklı yapılarda ısıdan etkilenen bölge",
+      "Prototip parçaların karakterizasyonu",
     ],
     photo: {
-      src: "/images/photos/defense-helicopter-rotor.jpg",
-      alt: "Askerî helikopterin rotor göbeği ve motor hava girişlerinin önden görünümü",
+      src: "/images/photos/fighter-jet-hangar.jpg",
+      alt: "Hangarda duran savaş uçağının önden görünümü",
     },
   },
   {
     slug: "denizcilik",
     title: "Denizcilik ve gemi inşa",
-    lead: "Sac, profil ve kaynak bölgelerinde test, korozyon ve yorulma kaynaklı hasarların incelenmesi.",
-    body: "Deniz ortamı malzemeyi korozyon ve yorulmayla aynı anda zorlar. Gemi inşa ve yan sanayide sac, profil, kaynak ve bağlantı elemanlarında test ve hasar analizi yapıyoruz.",
+    lead: "Gemi inşa çeliklerinde kaynak hesabı, malzeme modeli ve ölçümle doğrulama.",
+    body: "Deniz ortamı malzemeyi korozyon ve yorulmayla aynı anda zorlar. Gemi inşa ve yan sanayide sac, profil ve kaynaklı birleştirmeler için hesap ve doğrulama yapıyoruz.",
     topics: [
-      "Gemi inşa çeliklerinde darbe ve çekme testleri",
-      "Kaynak bölgesi metalografisi",
-      "Korozyon kaynaklı hasarların incelenmesi",
+      "Kaynak sürecinin ve çarpılmanın hesabı",
+      "Gemi inşa çeliklerinde darbe ve çekme doğrulaması",
+      "Kaynak bölgesi mikroyapı tahmini",
     ],
     photo: {
-      src: "/images/photos/shipbuilding-dry-dock.jpg",
-      alt: "Kuru havuzda inşa hâlindeki geminin kırmızı gövdesi ve iskeleler",
+      src: "/images/photos/ship-dry-dock.jpg",
+      alt: "Yüzer havuzda bakımdaki tanker ve tersane vinçleri",
     },
   },
 ];
@@ -239,60 +245,61 @@ export const sectors: Sector[] = [
 export const processSteps = [
   {
     code: "A",
-    title: "Talep",
-    text: "Formu doldurursunuz ya da bize yazarsınız. Parçayı, malzemeyi ve sorunu anlatmanız yeterli.",
+    title: "Soru",
+    text: "Malzemeyi, süreci ve hedefi anlatırsınız. Elinizdeki bileşim, teknik resim ya da ölçüm verisi işimizi hızlandırır.",
   },
   {
     code: "B",
-    title: "Teklif ve test planı",
-    text: "Hangi testlerin hangi standarda göre yapılacağını, numune sayısını, teslim tarihini ve fiyatı yazılı olarak iletiriz. Belirsiz bir nokta varsa önce telefonla konuşuruz.",
+    title: "Hesap",
+    text: "Seçenekleri Thermo-Calc, ANSYS ve Python ile hesaplarız. Hangi varsayımla çalıştığımızı baştan yazarız.",
   },
   {
     code: "C",
-    title: "Numune ve laboratuvar",
-    text: "Numuneyi kargoyla gönderir ya da elden teslim edersiniz. Kayıt altına alınır, hazırlanır, test edilir.",
+    title: "Doğrulama",
+    text: "En umut verici seçenekleri laboratuvarımızda ölçeriz. Hesap ile ölçüm birbirini tutmuyorsa nedenini buluruz.",
   },
   {
     code: "D",
-    title: "Rapor ve değerlendirme",
-    text: "Ölçüm sonuçları, uygulanan standartlar, fotoğraflar ve mühendislik yorumu. Raporu birlikte üzerinden geçmek isterseniz bir görüşme ayarlarız.",
+    title: "Rapor",
+    text: "Hesap, ölçüm ve öneri tek raporda. Raporu birlikte üzerinden geçmek isterseniz bir görüşme ayarlarız.",
   },
 ];
 
 export const customerQuestions = [
   {
-    question: "Parça sahada çatladı. Malzemeden mi, tasarımdan mı, kullanımdan mı?",
-    answer: "Hasar analizi",
-    href: "/hizmetler#malzeme-testleri",
+    question: "Bu alaşıma biraz molibden eklesek ne değişir?",
+    answer: "Malzeme tasarımı",
+    href: "/hizmetler#malzeme-tasarimi",
   },
   {
-    question: "Tedarikçi sertifikası 42CrMo4 diyor. Gerçekten öyle mi?",
-    answer: "Malzeme doğrulama",
-    href: "/hizmetler#malzeme-testleri",
+    question: "Isıl işlem süresini kısaltabilir miyiz?",
+    answer: "Süreç optimizasyonu",
+    href: "/hizmetler#surec-optimizasyonu",
   },
   {
-    question: "Yeni partiden gelen parçalar işlemede farklı davranıyor.",
-    answer: "Tedarikçi kalitesi",
-    href: "/hizmetler#tedarikci-kalitesi",
+    question: "Deneme üretim sayısını nasıl azaltırız?",
+    answer: "Süreç optimizasyonu",
+    href: "/hizmetler#surec-optimizasyonu",
   },
   {
-    question: "Daha hafif, daha ucuz bir malzemeye geçebilir miyiz?",
-    answer: "Malzeme danışmanlığı",
-    href: "/hizmetler#malzeme-danismanligi",
+    question: "Elimizdeki test verisinden bir model çıkarabilir miyiz?",
+    answer: "Dijital ikiz",
+    href: "/hizmetler#karakterizasyon-dijital-ikiz",
   },
   {
-    question: "Isıl işlem sonrası sertlik tutmuyor.",
-    answer: "Sertlik ve metalografi",
-    href: "/laboratuvar",
+    question: "Hesaplarımızı Excel’den kurtarmak istiyoruz.",
+    answer: "Yazılım geliştirme",
+    href: "/hizmetler#yazilim-danismanlik",
   },
 ];
 
 export const quoteServiceOptions = [
-  { value: "test", label: "Malzeme testi" },
-  { value: "hasar", label: "Hasar analizi" },
-  { value: "danismanlik", label: "Malzeme danışmanlığı" },
-  { value: "arge", label: "Ar-Ge / ürün geliştirme" },
-  { value: "kalite", label: "Tedarikçi kalitesi" },
+  { value: "tasarim", label: "Malzeme keşfi ve tasarımı" },
+  { value: "karakterizasyon", label: "Karakterizasyon ve dijital ikiz" },
+  { value: "surec", label: "Üretim süreci optimizasyonu" },
+  { value: "yazilim", label: "Yazılım ve danışmanlık" },
+  { value: "modelleme", label: "Çok ölçekli modelleme" },
+  { value: "dogrulama", label: "Laboratuvar ölçümü" },
   { value: "belirsiz", label: "Emin değilim" },
 ] as const;
 

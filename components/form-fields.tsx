@@ -3,7 +3,7 @@ import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "rea
 import { ArrowIcon } from "@/components/ui";
 
 const controlBase =
-  "block w-full border bg-white px-3.5 py-3 text-ink placeholder:text-steel/70 transition-[border-color,box-shadow] duration-150 outline-none focus:border-ink focus:shadow-[0_0_0_3px_rgba(232,115,28,0.35)] aria-[invalid=true]:border-alert";
+  "block w-full border bg-white px-3.5 py-3 text-ink placeholder:text-steel/70 transition-[border-color,box-shadow] duration-150 outline-none focus:border-ink focus:shadow-[0_0_0_3px_rgba(255,138,61,0.35)] aria-[invalid=true]:border-alert";
 
 type FieldShellProps = {
   id: string;
@@ -32,7 +32,7 @@ export function FieldShell({ id, label, required, hint, error, children, classNa
             </span>
           )}
         </span>
-        {!required && <span className="label-caps text-[0.68rem] text-steel">İsteğe bağlı</span>}
+        {!required && <span className="font-mono text-[0.72rem] text-steel">isteğe bağlı</span>}
       </label>
       {children}
       {hint && !error && (
@@ -116,6 +116,7 @@ export function ConsentField({ error }: { error?: string }) {
           Kişisel verilerimin talebime dönüş yapılması amacıyla işlenmesine ilişkin{" "}
           <Link href="/kvkk" target="_blank" className="link-underline font-medium text-accent-ink">
             aydınlatma metnini
+            <span className="sr-only"> (yeni sekmede açılır)</span>
           </Link>{" "}
           okudum.
         </span>
@@ -146,7 +147,7 @@ export function SubmitButton({ pending, children }: { pending: boolean; children
       type="submit"
       disabled={pending}
       aria-disabled={pending}
-      className="group inline-flex items-center gap-3 bg-accent px-6 py-3.5 font-semibold text-ink transition-[background-color,color,transform] duration-150 hover:bg-ink hover:text-paper active:translate-y-px disabled:cursor-wait disabled:opacity-70"
+      className="group inline-flex items-center gap-3 rounded-[0.375rem] border border-ink/15 bg-accent px-6 py-3.5 font-semibold text-ink transition-[background-color,border-color,transform] duration-150 hover:border-cyan hover:bg-cyan active:translate-y-px disabled:cursor-wait disabled:opacity-70"
     >
       {pending ? (
         <>

@@ -26,9 +26,9 @@ export default function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line-dark bg-ink-2 text-paper">
-      <div className="shell flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
-        <Link href="/" className="shrink-0" aria-label="Nasvel ana sayfa">
+    <header className="sticky top-0 z-50 border-b border-line-dark bg-ink-2 text-steel-light">
+      <div className="shell flex min-h-16 items-center justify-between gap-3 md:min-h-[4.5rem] md:gap-6">
+        <Link href="/" className="min-w-0 shrink" aria-label="Nasvel ana sayfa">
           <Image
             src="/images/logo-white.png"
             alt="Nasvel"
@@ -36,11 +36,11 @@ export default function SiteHeader() {
             height={200}
             priority
             sizes="140px"
-            className="h-8 w-auto md:h-9"
+            className="h-8 w-auto max-w-full object-contain object-left md:h-9"
           />
         </Link>
 
-        <nav aria-label="Ana menü" className="hidden lg:block">
+        <nav aria-label="Ana menü" className="ml-auto hidden lg:block">
           <ul className="flex items-center gap-1">
             {mainNav.map((item) => {
               const active = isActive(pathname, item.href);
@@ -52,7 +52,7 @@ export default function SiteHeader() {
                     className={`nav-caps relative px-3.5 py-3 transition-colors after:absolute after:inset-x-3.5 after:bottom-0 after:h-0.5 after:origin-left after:bg-accent after:transition-transform after:duration-200 ${
                       active
                         ? "text-paper after:scale-x-100"
-                        : "text-paper after:scale-x-0 hover:text-accent hover:after:scale-x-100"
+                        : "after:scale-x-0 hover:text-paper hover:after:scale-x-100"
                     }`}
                   >
                     {item.label}
@@ -63,17 +63,10 @@ export default function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <Link
-            href="/teklif-al"
-            className="hidden items-center nav-caps gap-2 bg-accent px-5 py-3.5 text-ink transition-[background-color,color,transform] duration-150 hover:bg-paper active:translate-y-px sm:inline-flex"
-          >
-            Teklif iste
-            <ArrowIcon />
-          </Link>
+        <div className="flex items-center gap-3 lg:hidden">
           <button
             type="button"
-            className="inline-flex h-10 items-center gap-2 nav-caps border border-paper/40 px-3 lg:hidden"
+            className="inline-flex min-h-10 shrink-0 items-center gap-2 nav-caps border border-line-dark px-4 text-paper"
             aria-expanded={open}
             aria-controls="mobil-menu"
             onClick={() => setOpenFor(open ? null : pathname)}
@@ -103,21 +96,13 @@ export default function SiteHeader() {
               <Link
                 href={item.href}
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                className="flex items-center justify-between py-4 font-display text-lg font-semibold aria-[current=page]:text-accent"
+                className="flex items-center justify-between py-4 font-display text-lg font-semibold text-paper transition-colors hover:text-accent aria-[current=page]:text-accent"
               >
                 {item.label}
                 <ArrowIcon className="text-steel-light" />
               </Link>
             </li>
           ))}
-          <li className="py-5">
-            <Link
-              href="/teklif-al"
-              className="flex items-center nav-caps justify-center gap-2 bg-accent px-4 py-4 text-ink"
-            >
-              Teklif iste <ArrowIcon />
-            </Link>
-          </li>
         </ul>
       </nav>
     </header>
