@@ -5,13 +5,13 @@
  */
 export const verified = {
   /** lib/content.ts → inHouseTests: test adları ve standart numaraları */
-  inHouseTests: false,
+  inHouseTests: true,
   /** lib/content.ts → partnerTests: anlaşmalı laboratuvarlarda yapılan testler */
   partnerTests: false,
   /** lib/site.ts → quoteResponse: teklif dönüş süresi */
   quoteResponse: false,
   /** lib/content.ts → sectors: hizmet verilen sektörler */
-  sectors: false,
+  sectors: true,
 } as const;
 
 export type VerifiedKey = keyof typeof verified;
