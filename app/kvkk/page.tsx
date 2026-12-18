@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function KvkkPage() {
   return (
-    <LegalPage marker="Yasal" title="Kişisel verilerin işlenmesine ilişkin aydınlatma metni" updated="Aralık 2026">
+    <LegalPage title="Kişisel verilerin işlenmesine ilişkin aydınlatma metni" updated="Aralık 2026">
       <p>
         Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (“KVKK”) 10.
         maddesi uyarınca, {site.url.replace("https://", "")} adresindeki teklif ve

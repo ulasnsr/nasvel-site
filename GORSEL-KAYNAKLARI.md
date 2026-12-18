@@ -2,22 +2,22 @@
 
 `public/images/photos/` altındaki fotoğraflar [Unsplash](https://unsplash.com) üzerinden alınmıştır ve
 [Unsplash Lisansı](https://unsplash.com/license) kapsamındadır: ticari kullanım serbesttir, kaynak
-belirtme zorunlu değildir. Görseller temsilîdir; Nasvel tesislerine ait değildir.
+belirtme zorunlu değildir. Görseller temsilîdir, Nasvel tesislerine ait değildir.
 
 Gerçek fotoğraflar çekildiğinde aynı dosya adıyla değiştirmek yeterlidir.
 
-
-| Dosya | Fotoğrafçı | Kaynak |
+| Dosya | Kullanıldığı yer | Kaynak |
 |---|---|---|
-| service-testing-lab.jpg | xing bowen | https://unsplash.com/photos/workers-in-a-laboratory-with-testing-equipment-lD_jCagLrys |
-| service-steel-stock.jpg | Zoshua Colah | https://unsplash.com/photos/metal-bars-stacked-neatly-in-a-warehouse-IR93Hx_ybg8 |
-| service-lathe-closeup.jpg | Sven Daniel | https://unsplash.com/photos/metal-rod-machining-on-lathe-eaanLTG7TCU |
-| service-caliper-inspection.jpg | AFINIS Group | https://unsplash.com/photos/a-person-using-a-calculator-on-a-machine-FonqU4YnEpw |
-| lab-workbench.jpg | Trnava University | https://unsplash.com/photos/laboratory-workbench-with-microscope-and-equipment-_9xRHrMOjeg |
-| factory-interior.jpg | Ant Rozetsky | https://unsplash.com/photos/interior-of-large-industrial-factory-SLIFI67jv5k |
-| steel-mill-ladle.jpg | Ant Rozetsky | https://unsplash.com/photos/industrial-crane-lifting-molten-metal-ladle-io7dX_1EFCg |
-| jet-engine-closeup.jpg | Sebastian Schuster | https://unsplash.com/photos/close-up-of-a-jet-engine-turbine-r9GcvgSGwho |
-| defense-helicopter-rotor.jpg | Unsplash (fotoğrafçı adı doğrulanmalı) | https://images.unsplash.com/photo-1728484693806-c4ddbcc378b8 |
-| shipbuilding-dry-dock.jpg | Thomas Lohmann | https://unsplash.com/photos/a-large-red-and-black-boat-being-worked-on-h8m5XN7D_ac |
+| alloy-melt-crucible.jpg | Hizmet: yeni malzeme keşfi | https://unsplash.com/photos/o1cQD9qbPbk |
+| cnc-milling-coolant.jpg | Hizmet: karakterizasyon ve dijital ikiz | https://unsplash.com/photos/WETHYvfFnbg |
+| heat-treatment-rods.jpg | Hizmet: üretim süreci optimizasyonu | https://unsplash.com/photos/gbu9vY_cpWw |
+| molten-steel-pour.jpg | Sektör: endüstriyel üretim | https://unsplash.com/photos/zHK__gTTTds |
+| jet-engine-sunset.jpg | Sektör: sivil havacılık | https://unsplash.com/photos/wNNdhPycLkU |
+| fighter-jet-hangar.jpg | Sektör: savunma sanayi | https://unsplash.com/photos/soF8YQIBPy0 |
+| ship-dry-dock.jpg | Sektör: denizcilik | https://unsplash.com/photos/kkXifVC9oiA |
+| factory-interior.jpg | Hakkımızda | https://unsplash.com/photos/SLIFI67jv5k |
+| lab-workbench.jpg | Laboratuvar | https://unsplash.com/photos/_9xRHrMOjeg |
 
-Tüm görseller özgün çözünürlüklerinden (3.500–8.000 px) 3200 px genişliğe (dikey görselde 2400 px) indirilmiştir.
+Fotoğraflar 2400 px genişliğe indirilmiştir. İstisnalar: factory-interior.jpg sayfadaki kutuya uysun diye
+4:5 dikey kesilmiştir (2000 × 2500 px), lab-workbench.jpg geniş görüntülendiği için 3840 px'tir,
+jet-engine-sunset.jpg dikey orijinalden yatay kesilmiştir. İçerikte insan bulunan fotoğraf kullanılmaz.

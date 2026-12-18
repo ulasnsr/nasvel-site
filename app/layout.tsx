@@ -28,7 +28,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Nasvel — Malzeme testi, hasar analizi ve mühendislik danışmanlığı",
+    default: "Nasvel — Hesaplamalı malzeme tasarımı ve laboratuvar doğrulaması",
     template: "%s · Nasvel",
   },
   description: site.description,
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     locale: "tr_TR",
     url: "/",
     siteName: site.name,
-    title: "Nasvel — Malzeme testi, hasar analizi ve mühendislik danışmanlığı",
+    title: "Nasvel — Hesaplamalı malzeme tasarımı ve laboratuvar doğrulaması",
     description: site.description,
   },
   twitter: { card: "summary_large_image" },
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#16191d",
+  themeColor: "#0a0e12",
 };
 
 const organizationJsonLd = {

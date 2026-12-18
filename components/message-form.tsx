@@ -45,6 +45,7 @@ export default function MessageForm() {
           required
           autoComplete="email"
           inputMode="email"
+          spellCheck={false}
           error={errors.email}
           wrapperClassName="sm:col-span-2"
         />

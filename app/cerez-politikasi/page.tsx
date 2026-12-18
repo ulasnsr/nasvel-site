@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
-    <LegalPage marker="Yasal" title="Çerez politikası" updated="Aralık 2026">
+    <LegalPage title="Çerez politikası" updated="Aralık 2026">
       <p>
         Çerezler, bir web sitesini ziyaret ettiğinizde tarayıcınıza kaydedilen küçük
         metin dosyalarıdır. Bu sayfa, {site.legalName} tarafından işletilen bu web

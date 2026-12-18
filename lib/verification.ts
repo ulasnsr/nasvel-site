@@ -1,7 +1,7 @@
 /**
  * NASVEL tarafından henüz doğrulanmamış içerikler.
  * Bir bilgi doğrulandığında ilgili alanı `true` yapın; içerik canlı sitede görünür.
- * Doğrulanmamış içerik yalnızca geliştirme ortamında, işaretli olarak gösterilir.
+ * Doğrulanmamış içerik yalnızca geliştirme ortamında önizleme olarak gösterilir.
  */
 export const verified = {
   /** lib/content.ts → inHouseTests: test adları ve standart numaraları */

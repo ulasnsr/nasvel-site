@@ -76,7 +76,7 @@ export const quoteSchema = z.object({
   description: requiredText(
     20,
     4000,
-    "Parçayı ve ihtiyacınızı birkaç cümleyle anlatın (en az 20 karakter).",
+    "Hedefinizi birkaç cümleyle anlatın (en az 20 karakter).",
   ),
   timeline: z.enum(timelineValues).optional().or(z.literal("")).default(""),
   attachments,
